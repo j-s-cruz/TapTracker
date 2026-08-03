@@ -4,6 +4,8 @@ An NFC-powered grocery assistant that allows users
 to tap tagged household items and instantly add
 them to a grocery list.
 
+---
+
 ## Features
 
 - NFC item identification
@@ -11,6 +13,8 @@ them to a grocery list.
 - Grocery list management
 - Household sharing
 - Push notifications
+
+---
 
 ## 🛠 Tech Stack
 
