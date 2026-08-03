@@ -12,14 +12,14 @@ them to a grocery list.
 - Household sharing
 - Push notifications
 
-## Tech Stack
+## 🛠 Tech Stack
 
-Frontend:
-- React Native
+### Frontend:
+- **React Native**
 
-Backend:
-- Node.js
-- Express
+### Backend:
+- **Node.js**
+- **Express**
 
-Database:
-- PostgreSQL
+### Database:
+- **PostgreSQL**
