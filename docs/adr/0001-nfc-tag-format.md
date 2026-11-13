@@ -22,7 +22,7 @@ A sticker sits where an item lives (the milk shelf, the coffee jar). Tapping it 
 
 ## Consequences
 
-- Needs a stable domain before stickers are written. A free `<name>.vercel.app` domain works for stages 1 and 2; moving to a custom domain later means rewriting stickers, so decide before writing many. Open question: which domain.
+- Needs a stable domain before stickers are written. A free `<name>.vercel.app` domain works for stages 1 and 2; moving to a custom domain later means rewriting stickers, so decide before writing many. Decided 2026-11-13: `taptracker.vercel.app` (the Vercel project name; renaming the project would change it).
 - Shortcuts setup is one automation per sticker, about 30 seconds each, done by hand on each phone.
 - Tag parsing (`/t/<tagId>` → ID) lives in `packages/shared` so every client agrees.
 - A copied tag URL or `tagId` alone can't add items: every path requires a signed-in member or a valid personal access token of the tag's household.

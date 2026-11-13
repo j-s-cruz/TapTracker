@@ -26,4 +26,4 @@ Each milestone ends with something you can use on your own iPhone. First client:
 2. `POST /api/list` (`{ tagId }` or `{ text }`), token-authenticated, refusing duplicates (ADR 0001).
 3. "Connect Shortcuts" page: create/revoke tokens, link stickers to items, step-by-step setup.
 4. Shared "TapTracker Add" shortcut (iCloud link) and the per-sticker automation steps.
-5. Write the first stickers with `https://<domain>/t/<tagId>` (decide the domain first).
+5. Write the first stickers with `https://taptracker.vercel.app/t/<tagId>`.
