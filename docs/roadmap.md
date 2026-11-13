@@ -11,14 +11,14 @@ Each milestone ends with something you can use on your own iPhone. First client:
 | **Faster adding**    | After M3, building on the Add screen (task 4b): bundles that add several items at once ("Taco night"), barcode scan and product search via Open Food Facts (a JS scanner library, since iPhone Safari has no built-in barcode detection).                         |
 | **Later**            | Native Expo app (once the Apple Developer account is worth paying for), household invites, history charts, text household members when something is added to the list (SMS costs money per message and needs phone-number consent; compare with free push first). |
 
-## M1 tasks
+## M1 tasks (done 2026-11-13)
 
 1. Supabase schema: `households`, `household_members`, `items`, `list_entries`, `restock_events` + RLS + isolation tests (ADR 0003). ✓
-2. Hosted Supabase project (free tier) and Vercel deploy of `apps/web`.
+2. Hosted Supabase project (free tier) and Vercel deploy of `apps/web` at https://taptracker.vercel.app. ✓
 3. Sign-in on the web with a 6-digit email code (not a magic link: see ADR 0004), creating a household on first sign-in. ✓
 4. Mobile-first list page: "Add item…" box with autocomplete, free text, quantity and note; check-off writes a restock event. ✓
    4b. Add screen modeled on MyFitnessPal's mobile app: a + button opens Recent/Frequent, one-tap add with Undo, history-first search, swipe to hide (replaces the inline box). ✓
-5. PWA polish: Home Screen install tested on the iPhone, app icon, safe-area layout.
+5. PWA polish: Home Screen install tested on the iPhone, app icon, safe-area layout, swipe-to-hide. ✓
 
 ## M2 tasks
 

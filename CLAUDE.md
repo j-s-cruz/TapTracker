@@ -4,7 +4,9 @@ Smart grocery list: add items by typing or by tapping an NFC sticker, check them
 
 Vocabulary: a sticker **tap** adds an item to the list; a **check-off** means it was bought and is what predictions learn from.
 
-## Current stage: M1, the list
+## Current stage: M2, tap to add
+
+M1 (the list) is live at https://taptracker.vercel.app and tested on the iPhone.
 
 Build in the order of `docs/roadmap.md`.
 
