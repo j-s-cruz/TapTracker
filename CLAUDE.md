@@ -56,3 +56,6 @@ One household never sees another household's data. Every table carries `househol
 ## Lessons
 
 Add one line here whenever an agent makes a mistake we don't want repeated.
+
+- The Next.js dev server on Windows can miss edits to `globals.css` (new theme tokens silently missing, e.g. white-on-white buttons). If styles look stale, restart the dev server before debugging the CSS.
+- Don't delete branches, even merged ones, unless the user says so.

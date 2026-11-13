@@ -230,6 +230,7 @@ export type Database = {
     };
     Functions: {
       check_off_list_entry: { Args: { entry_id: string }; Returns: undefined };
+      uncheck_list_entry: { Args: { entry_id: string }; Returns: undefined };
     };
     Enums: {
       [_ in never]: never;
