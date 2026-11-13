@@ -26,6 +26,8 @@ Tables, each household data table with a `household_id` column:
 - RLS on every table: a row is visible and writable only when `household_id` is one of the caller's households, through one `security definer` helper (`private.user_household_ids()`). Tokens are visible only to their own user.
 - Only owners manage members; owners and members manage items, tags and the list.
 - At most one open list entry per item (a partial unique index), which is how duplicate taps are refused.
+- **Writes (M1):** members write `items` and `list_entries` directly; RLS checks the household on every insert, update and delete. Column grants leave out `household_id` on update (rows can't move between households) and `checked_off_at`. `households`, `household_members` and `restock_events` are read-only: the sign-up trigger and `check_off_list_entry` write them, so memberships and purchase history can't be forged. (A project with complex roles would route every write through functions; household members are equals, so RLS on direct writes is as safe here.)
+- References to an item use a composite key `(household_id, item_id)`, so the database refuses an entry or purchase pointing at another household's item, even for code that bypasses RLS.
 - Every table ships with a pgTAP test (`supabase test db`) proving cross-household reads and writes fail.
 - The service key is used only by server code (token API, prediction job, reminders), never in a client.
 
