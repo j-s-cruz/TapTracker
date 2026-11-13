@@ -1,0 +1,31 @@
+<!-- Sign-in code email (ADR 0004). Used locally via config.toml; paste the same into the
+     hosted project's Auth > Email Templates (Magic Link and Confirm signup). -->
+<div
+  style="
+    font-family:
+      -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif;
+    max-width: 420px;
+    margin: 0 auto;
+    padding: 24px;
+    color: #17201d;
+  "
+>
+  <h2 style="margin: 0 0 8px; font-size: 20px">Your TapTracker code</h2>
+  <p style="margin: 0 0 16px; color: #56645f">
+    Type this code into TapTracker to sign in:
+  </p>
+  <p
+    style="
+      margin: 0 0 16px;
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: 6px;
+      color: #085041;
+    "
+  >
+    {{ .Token }}
+  </p>
+  <p style="margin: 0; font-size: 13px; color: #86948f">
+    It expires in an hour. If you didn't ask for it, you can ignore this email.
+  </p>
+</div>

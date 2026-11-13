@@ -16,6 +16,7 @@ The phone this is built on first is an iPhone, and development happens on Window
   - `GET /api/running-low`: items predicted to run out soon, for a daily Shortcuts reminder.
   - Tokens are generated on a "Connect Shortcuts" page, shown once, stored hashed, revocable.
 - **Reminders, in two steps:** first a daily time-of-day Shortcuts automation that calls `GET /api/running-low` and shows a notification; later, web push for the installed PWA (iOS 16.4+).
+- **Sign-in with a 6-digit email code, not a magic link.** An app added to the iPhone Home Screen keeps its own cookies, separate from Safari. An emailed link opens in Safari and would sign in Safari, not the app (and the PKCE link flow needs the same browser that asked). Typing a code works inside the installed app. Supabase sends the code with `signInWithOtp` and checks it with `verifyOtp`; the email template shows `{{ .Token }}` (`supabase/templates/sign-in-code.html`), and the hosted project needs the same template.
 - **Hosting:** Vercel free tier for the web app and hosted Supabase free tier, because the iPhone (PWA install, push, Shortcuts) needs public HTTPS. Local Supabase stays the development setup.
 - **Native app deferred.** `apps/mobile` (Expo) stays in the repo, unbuilt, until the developer account is worth paying for. It will reuse the same database, API and `packages/shared`.
 

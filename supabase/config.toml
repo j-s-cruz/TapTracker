@@ -246,6 +246,16 @@ otp_expiry = 3600
 # admin_email = "admin@email.com"
 # sender_name = "Admin"
 
+# Sign-in emails carry a 6-digit code, not a link (ADR 0004). New users get the
+# confirmation email, returning users the magic-link one, so both use the code template.
+[auth.email.template.magic_link]
+subject = "Your TapTracker code"
+content_path = "./supabase/templates/sign-in-code.html"
+
+[auth.email.template.confirmation]
+subject = "Your TapTracker code"
+content_path = "./supabase/templates/sign-in-code.html"
+
 # Uncomment to customize email template
 # [auth.email.template.invite]
 # subject = "You have been invited"

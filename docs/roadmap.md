@@ -14,7 +14,7 @@ Each milestone ends with something you can use on your own iPhone. First client:
 
 1. Supabase schema: `households`, `household_members`, `items`, `list_entries`, `restock_events` + RLS + isolation tests (ADR 0003).
 2. Hosted Supabase project (free tier) and Vercel deploy of `apps/web`.
-3. Sign-in on the web (email magic link), creating a household on first sign-in.
+3. Sign-in on the web with a 6-digit email code (not a magic link: see ADR 0004), creating a household on first sign-in.
 4. Mobile-first list page: "Add item…" box with autocomplete, free text, quantity and note; check-off writes a restock event.
 5. PWA polish: Home Screen install tested on the iPhone, app icon, safe-area layout.
 
