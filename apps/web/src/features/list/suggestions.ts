@@ -11,14 +11,16 @@ function normalize(text: string): string {
 
 /**
  * Items matching the query: names starting with it first, then names with a later word
- * starting with it ("tea" → "Mint tea"), then names containing it anywhere. Alphabetical
- * within each group. Items already on the list are included but marked.
+ * starting with it ("tea" → "Mint tea"), then names containing it anywhere. Within each group,
+ * items bought more often come first (`popularity`: item id → purchases), then alphabetical.
+ * Items already on the list are included but marked.
  */
 export function suggestItems(
   query: string,
   items: ItemRef[],
   openItemIds: ReadonlySet<string>,
   limit = 5,
+  popularity: ReadonlyMap<string, number> = new Map(),
 ): Suggestion[] {
   const q = normalize(query);
   if (!q) return [];
@@ -35,7 +37,12 @@ export function suggestItems(
   }
 
   return ranked
-    .sort((a, b) => a.rank - b.rank || a.item.name.localeCompare(b.item.name))
+    .sort(
+      (a, b) =>
+        a.rank - b.rank ||
+        (popularity.get(b.item.id) ?? 0) - (popularity.get(a.item.id) ?? 0) ||
+        a.item.name.localeCompare(b.item.name),
+    )
     .slice(0, limit)
     .map(({ item }) => ({ ...item, onList: openItemIds.has(item.id) }));
 }

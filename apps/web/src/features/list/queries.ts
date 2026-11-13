@@ -1,7 +1,6 @@
 import "server-only";
 import { createClient } from "@/lib/supabase/server";
 import { getMyHouseholds, type HouseholdSummary } from "@/features/households";
-import type { ItemRef } from "./suggestions";
 
 /** How long a check-off stays in "Checked off recently", and can be undone (migration). */
 export const RECENT_HOURS = 24;
@@ -20,7 +19,6 @@ export type ListPageData = {
   household: HouseholdSummary;
   open: ListEntry[];
   recent: ListEntry[];
-  items: ItemRef[];
 };
 
 /**
@@ -38,7 +36,7 @@ export async function getListPageData(): Promise<ListPageData | null> {
   const columns =
     "id, item_id, text, quantity, note, checked_off_at, items(name)";
 
-  const [open, recent, items] = await Promise.all([
+  const [open, recent] = await Promise.all([
     supabase
       .from("list_entries")
       .select(columns)
@@ -51,15 +49,10 @@ export async function getListPageData(): Promise<ListPageData | null> {
       .eq("household_id", household.id)
       .gte("checked_off_at", since)
       .order("checked_off_at", { ascending: false }),
-    supabase
-      .from("items")
-      .select("id, name")
-      .eq("household_id", household.id)
-      .order("name"),
   ]);
 
-  if (open.error || recent.error || items.error) {
-    const failed = open.error ?? recent.error ?? items.error;
+  if (open.error || recent.error) {
+    const failed = open.error ?? recent.error;
     throw new Error(`Couldn't load the list: ${failed?.message}`);
   }
 
@@ -67,7 +60,6 @@ export async function getListPageData(): Promise<ListPageData | null> {
     household,
     open: open.data.map(toEntry),
     recent: recent.data.map(toEntry),
-    items: items.data,
   };
 }
 

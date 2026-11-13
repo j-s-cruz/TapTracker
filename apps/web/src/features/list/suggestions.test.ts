@@ -44,6 +44,16 @@ describe("suggestItems", () => {
     ]);
   });
 
+  it("breaks ties within a match group by how often each item is bought", () => {
+    const popularity = new Map([
+      ["2", 9], // Mint tea
+      ["1", 3], // Milk (2%)
+    ]);
+    expect(
+      suggestItems("mi", items, new Set(), 5, popularity).map((s) => s.name),
+    ).toEqual(["Mint tea", "Milk (2%)", "Microwave popcorn", "Almond milk"]);
+  });
+
   it("returns at most the limit", () => {
     expect(suggestItems("m", items, new Set(), 2)).toHaveLength(2);
   });

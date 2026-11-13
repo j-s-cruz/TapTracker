@@ -3,6 +3,7 @@ import { signOut } from "@/features/auth";
 import { getCurrentUser } from "@/features/auth/current-user";
 import { ListView } from "@/features/list";
 import { getListPageData } from "@/features/list/queries";
+import { NoHousehold } from "@/features/households/no-household";
 
 // The grocery list (M1 task 4): the home screen of the installed app.
 export default function Home() {
@@ -30,13 +31,7 @@ async function List() {
         </div>
         <AccountMenu email={user.email} />
       </header>
-      {data ? (
-        <ListView data={data} />
-      ) : (
-        <p className="text-zinc-500">
-          Your household is still being set up. Reload in a moment.
-        </p>
-      )}
+      {data ? <ListView data={data} /> : <NoHousehold />}
     </>
   );
 }

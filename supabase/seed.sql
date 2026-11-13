@@ -37,11 +37,18 @@ begin
     (home, 'Bananas', 'Produce', null),
     (home, 'Bread', 'Bakery', '1 loaf');
 
-  -- A few weeks of milk purchases, so predictions have history to show in M3.
+  -- A few weeks of purchases, so the Add screen's Recent and Frequent lists (M1 task 4b) and
+  -- predictions (M3) have history to show. Milk 4×, Eggs 3×, Coffee 2×, Bread 1×.
   insert into public.restock_events (household_id, item_id, bought_at)
   select home, i.id, now() - make_interval(days => d)
-  from public.items i, unnest(array[28, 21, 15, 8]) as d
-  where i.household_id = home and i.name = 'Milk (2%)';
+  from public.items i
+  join (values
+    ('Milk (2%)', 28), ('Milk (2%)', 21), ('Milk (2%)', 15), ('Milk (2%)', 8),
+    ('Eggs', 20), ('Eggs', 12), ('Eggs', 3),
+    ('Coffee', 25), ('Coffee', 6),
+    ('Bread', 2)
+  ) as h(name, d) on h.name = i.name
+  where i.household_id = home;
 
   insert into public.list_entries (household_id, item_id, text, source, created_by)
   select home, i.id, null, 'manual', dev_id from public.items i

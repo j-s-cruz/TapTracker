@@ -87,6 +87,7 @@ export type Database = {
         Row: {
           category: string | null;
           created_at: string;
+          hidden_at: string | null;
           household_id: string;
           id: string;
           name: string;
@@ -96,6 +97,7 @@ export type Database = {
         Insert: {
           category?: string | null;
           created_at?: string;
+          hidden_at?: string | null;
           household_id: string;
           id?: string;
           name: string;
@@ -104,6 +106,7 @@ export type Database = {
         Update: {
           category?: string | null;
           created_at?: string;
+          hidden_at?: string | null;
           household_id?: string;
           id?: string;
           name?: string;
@@ -169,6 +172,13 @@ export type Database = {
             foreignKeyName: "list_entries_item_fkey";
             columns: ["household_id", "item_id"];
             isOneToOne: false;
+            referencedRelation: "item_history";
+            referencedColumns: ["household_id", "item_id"];
+          },
+          {
+            foreignKeyName: "list_entries_item_fkey";
+            columns: ["household_id", "item_id"];
+            isOneToOne: false;
             referencedRelation: "items";
             referencedColumns: ["household_id", "id"];
           },
@@ -212,6 +222,13 @@ export type Database = {
             foreignKeyName: "restock_events_item_fkey";
             columns: ["household_id", "item_id"];
             isOneToOne: false;
+            referencedRelation: "item_history";
+            referencedColumns: ["household_id", "item_id"];
+          },
+          {
+            foreignKeyName: "restock_events_item_fkey";
+            columns: ["household_id", "item_id"];
+            isOneToOne: false;
             referencedRelation: "items";
             referencedColumns: ["household_id", "id"];
           },
@@ -226,7 +243,45 @@ export type Database = {
       };
     };
     Views: {
-      [_ in never]: never;
+      item_history: {
+        Row: {
+          hidden_at: string | null;
+          household_id: string;
+          item_id: string;
+          last_added_at: string | null;
+          last_bought_at: string | null;
+          name: string;
+          times_bought_90d: number | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          hidden_at?: string | null;
+          household_id?: string | null;
+          item_id?: string | null;
+          last_added_at?: never;
+          last_bought_at?: never;
+          name?: string | null;
+          times_bought_90d?: never;
+        };
+        Update: {
+          hidden_at?: string | null;
+          household_id?: string | null;
+          item_id?: string | null;
+          last_added_at?: never;
+          last_bought_at?: never;
+          name?: string | null;
+          times_bought_90d?: never;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "items_household_id_fkey";
+            columns: ["household_id"];
+            isOneToOne: false;
+            referencedRelation: "households";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
     };
     Functions: {
       check_off_list_entry: { Args: { entry_id: string }; Returns: undefined };

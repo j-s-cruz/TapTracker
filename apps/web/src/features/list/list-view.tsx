@@ -1,23 +1,20 @@
 "use client";
 
+import Link from "next/link";
 import { useOptimistic, useState, useTransition } from "react";
 import {
-  addToList,
   checkOff,
   removeEntry,
   undoCheckOff,
   updateEntry,
   type ActionResult,
 } from "./actions";
-import { AddItemBox, type AddRequest } from "./add-item-box";
 import { OpenEntryRow, RecentEntryRow } from "./entry-row";
 import type { ListEntry, ListPageData } from "./queries";
-import { findExactItem } from "./suggestions";
 
 type Lists = { open: ListEntry[]; recent: ListEntry[] };
 
 type Change =
-  | { kind: "add"; entry: ListEntry }
   | { kind: "check"; id: string }
   | { kind: "uncheck"; id: string }
   | { kind: "remove"; id: string }
@@ -26,8 +23,6 @@ type Change =
 /** Apply a change locally, before the server confirms it (useOptimistic). */
 function applyChange(lists: Lists, change: Change): Lists {
   switch (change.kind) {
-    case "add":
-      return { ...lists, open: [change.entry, ...lists.open] };
     case "check": {
       const entry = lists.open.find((e) => e.id === change.id);
       if (!entry) return lists;
@@ -77,10 +72,6 @@ export function ListView({ data }: { data: ListPageData }) {
   const [error, setError] = useState<string | null>(null);
   const [, startTransition] = useTransition();
 
-  const openItemIds = new Set(
-    lists.open.flatMap((e) => (e.itemId ? [e.itemId] : [])),
-  );
-
   function run(change: Change, save: () => Promise<ActionResult>) {
     setError(null);
     startTransition(async () => {
@@ -90,38 +81,16 @@ export function ListView({ data }: { data: ListPageData }) {
     });
   }
 
-  function add(request: AddRequest) {
-    const known = request.itemId
-      ? data.items.find((i) => i.id === request.itemId)
-      : request.oneOff
-        ? undefined
-        : findExactItem(request.name, data.items);
-    if (known && openItemIds.has(known.id)) {
-      setError(`${known.name} is already on your list.`);
-      return;
-    }
-    const entry: ListEntry = {
-      id: `pending-${crypto.randomUUID()}`,
-      itemId: known?.id ?? null,
-      name: known?.name ?? request.name.trim(),
-      oneOff: Boolean(request.oneOff),
-      quantity: 1,
-      note: null,
-      checkedOffAt: null,
-    };
-    run({ kind: "add", entry }, () =>
-      addToList({
-        householdId: data.household.id,
-        itemId: known?.id,
-        name: request.name,
-        oneOff: request.oneOff,
-      }),
-    );
-  }
-
   return (
-    <div className="flex flex-col gap-4">
-      <AddItemBox items={data.items} openItemIds={openItemIds} onAdd={add} />
+    <div className="flex flex-col gap-4 pb-20">
+      {/* Adding happens on the Add screen (M1 task 4b), in thumb reach. */}
+      <Link
+        href="/add"
+        aria-label="Add items"
+        className="fixed right-[max(1.25rem,calc(50%-14rem+1.25rem))] bottom-[max(1.5rem,env(safe-area-inset-bottom))] z-20 flex size-16 items-center justify-center rounded-full bg-brand text-4xl leading-none text-white shadow-lg active:scale-95"
+      >
+        +
+      </Link>
 
       <p
         role="alert"
@@ -137,7 +106,7 @@ export function ListView({ data }: { data: ListPageData }) {
 
       {lists.open.length === 0 ? (
         <p className="py-8 text-center text-zinc-500">
-          Your list is empty. Add what you need above.
+          Your list is empty. Tap + to add what you need.
         </p>
       ) : (
         <ul aria-label="Grocery list">

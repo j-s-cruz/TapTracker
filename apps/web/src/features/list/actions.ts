@@ -14,13 +14,14 @@ import { findExactItem } from "./suggestions";
 // List changes (M1 task 4). Each action checks the session and its input itself; RLS then
 // limits every query to the caller's households (ADR 0003). On success the page refreshes.
 
-export type ActionResult = { ok: true } | { ok: false; error: string };
+type Failure = { ok: false; error: string };
+export type ActionResult = { ok: true } | Failure;
 
-const SIGNED_OUT: ActionResult = {
+const SIGNED_OUT: Failure = {
   ok: false,
   error: "You've been signed out. Reload the page to sign in again.",
 };
-const FAILED: ActionResult = {
+const FAILED: Failure = {
   ok: false,
   error: "Something went wrong. Try again.",
 };
@@ -38,23 +39,45 @@ type AddInput = {
   name: string;
   /** Free text that is never tracked (no item, no predictions). */
   oneOff?: boolean;
+  /** Set when the person adjusted the entry before adding (Add screen); default 1, no note. */
+  quantity?: number;
+  note?: string;
 };
 
+/** The new entry's id comes back so the Add screen's toast can undo exactly that add. */
+export type AddResult = { ok: true; entryId: string } | Failure;
+
 /** Put something on the list: a known item, a new tracked item, or a one-off. */
-export async function addToList(input: AddInput): Promise<ActionResult> {
+export async function addToList(input: AddInput): Promise<AddResult> {
   if (!isUuid(input.householdId)) return FAILED;
+  const quantity =
+    input.quantity === undefined ? 1 : parseQuantity(input.quantity);
+  if (!quantity) {
+    return { ok: false, error: "Quantity is a whole number from 1 to 999." };
+  }
+  const note = parseNote(input.note ?? "");
+  if (!note.ok) return { ok: false, error: "Notes are up to 200 characters." };
   const supabase = await signedInClient();
   if (!supabase) return SIGNED_OUT;
+
+  const details = {
+    household_id: input.householdId,
+    quantity,
+    note: note.note,
+    source: "manual",
+  };
 
   if (input.oneOff) {
     const text = parseOneOffText(input.name);
     if (!text) return { ok: false, error: "Type what you need first." };
-    const { error } = await supabase
+    const { data, error } = await supabase
       .from("list_entries")
-      .insert({ household_id: input.householdId, text, source: "manual" });
+      .insert({ ...details, text })
+      .select("id")
+      .single();
     if (error) return FAILED;
     refresh();
-    return { ok: true };
+    return { ok: true, entryId: data.id };
   }
 
   const name = parseItemName(input.name);
@@ -67,18 +90,25 @@ export async function addToList(input: AddInput): Promise<ActionResult> {
     : await findOrCreateItem(supabase, input.householdId, name);
   if (!item) return FAILED;
 
-  const { error } = await supabase.from("list_entries").insert({
-    household_id: input.householdId,
-    item_id: item.id,
-    source: "manual",
-  });
+  const { data, error } = await supabase
+    .from("list_entries")
+    .insert({ ...details, item_id: item.id })
+    .select("id")
+    .single();
   if (error?.code === "23505") {
     return { ok: false, error: `${item.name} is already on your list.` };
   }
   if (error) return FAILED;
 
+  // Adding a hidden item brings it back to Recent and Frequent (MyFitnessPal does the same).
+  await supabase
+    .from("items")
+    .update({ hidden_at: null })
+    .eq("id", item.id)
+    .not("hidden_at", "is", null);
+
   refresh();
-  return { ok: true };
+  return { ok: true, entryId: data.id };
 }
 
 type Client = NonNullable<Awaited<ReturnType<typeof signedInClient>>>;
@@ -195,6 +225,24 @@ export async function undoCheckOff(input: {
       error: "Check-offs can only be undone within 24 hours.",
     };
   }
+  if (error) return FAILED;
+  refresh();
+  return { ok: true };
+}
+
+/** Hide an item from Recent and Frequent (it still shows in search), or bring it back. */
+export async function setItemHidden(input: {
+  itemId: string;
+  hidden: boolean;
+}): Promise<ActionResult> {
+  if (!isUuid(input.itemId)) return FAILED;
+  const supabase = await signedInClient();
+  if (!supabase) return SIGNED_OUT;
+
+  const { error } = await supabase
+    .from("items")
+    .update({ hidden_at: input.hidden ? new Date().toISOString() : null })
+    .eq("id", input.itemId);
   if (error) return FAILED;
   refresh();
   return { ok: true };
