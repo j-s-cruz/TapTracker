@@ -59,3 +59,4 @@ Add one line here whenever an agent makes a mistake we don't want repeated.
 
 - The Next.js dev server on Windows can miss edits to `globals.css` (new theme tokens silently missing, e.g. white-on-white buttons). If styles look stale, restart the dev server before debugging the CSS.
 - Don't delete branches, even merged ones, unless the user says so.
+- Supabase CLI 3.x: `db push` and `migration list` target the local stack by default. Use `--remote` for the hosted project, and confirm with `migration list --remote` before saying migrations are live.
