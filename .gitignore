@@ -1,0 +1,16 @@
+# dependencies
+node_modules/
+
+# env files: only the example is committed
+.env*
+!.env.example
+
+# build and test output
+coverage/
+*.tsbuildinfo
+.turbo/
+
+# misc
+.DS_Store
+*.pem
+npm-debug.log*

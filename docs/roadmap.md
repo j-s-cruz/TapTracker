@@ -1,0 +1,27 @@
+# Roadmap
+
+Each milestone ends with something you can use on your own iPhone. First client: the web app as a PWA, plus iOS Shortcuts for sticker taps (ADR 0004).
+
+| Milestone            | Done when                                                                                                                                                                                                |
+| -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **M1 · The list**    | Sign in on the iPhone, add the app to the Home Screen, add items by typing (autocomplete, free-text one-offs) and check them off in the store. Deployed to Vercel + hosted Supabase, with household RLS. |
+| **M2 · Tap to add**  | Tapping a sticker adds its item to the list silently through Shortcuts, with an "added" notification. Tokens and stickers are managed on a "Connect Shortcuts" page. Siri can add by voice.              |
+| **M3 · Predictions** | Each item shows "usually bought every N days" and a predicted run-out date. New items get a starting estimate from public data. A nightly job recomputes predictions (ADR 0002).                         |
+| **M4 · Reminders**   | A daily Shortcuts automation notifies you of items running low and offers to add them. Then web push for the installed PWA.                                                                              |
+| **Later**            | Native Expo app (once the Apple Developer account is worth paying for), household invites, barcode/product search (Open Food Facts), history charts.                                                     |
+
+## M1 tasks
+
+1. Supabase schema: `households`, `household_members`, `items`, `list_entries`, `restock_events` + RLS + isolation tests (ADR 0003).
+2. Hosted Supabase project (free tier) and Vercel deploy of `apps/web`.
+3. Sign-in on the web (email magic link), creating a household on first sign-in.
+4. Mobile-first list page: "Add item…" box with autocomplete, free text, quantity and note; check-off writes a restock event.
+5. PWA polish: Home Screen install tested on the iPhone, app icon, safe-area layout.
+
+## M2 tasks
+
+1. `personal_access_tokens` (hashed) + `tags` + `tag_taps` tables, with RLS and tests.
+2. `POST /api/list` (`{ tagId }` or `{ text }`), token-authenticated, refusing duplicates (ADR 0001).
+3. "Connect Shortcuts" page: create/revoke tokens, link stickers to items, step-by-step setup.
+4. Shared "TapTracker Add" shortcut (iCloud link) and the per-sticker automation steps.
+5. Write the first stickers with `https://<domain>/t/<tagId>` (decide the domain first).

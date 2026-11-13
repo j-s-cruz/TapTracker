@@ -1,0 +1,5 @@
+# Keep LF line endings on every OS: matches Prettier's default and keeps shell hooks runnable.
+* text=auto eol=lf
+*.ico binary
+*.png binary
+*.jpg binary

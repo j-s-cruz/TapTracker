@@ -1,0 +1,10 @@
+.next
+.expo
+out
+build
+dist
+coverage
+package-lock.json
+next-env.d.ts
+expo-env.d.ts
+supabase/.temp

@@ -1,0 +1,58 @@
+# CLAUDE.md — TapTracker
+
+Smart grocery list: add items by typing or by tapping an NFC sticker, check them off in the store, get a reminder before they run out. First client is the web app installed as a PWA on an iPhone, with iOS Shortcuts handling sticker taps (ADR 0004); the native Expo app comes later. Solo project, built "lite": the guardrails from a previous, larger project that pay off on day one, without the team process.
+
+Vocabulary: a sticker **tap** adds an item to the list; a **check-off** means it was bought and is what predictions learn from.
+
+## Current stage: M1, the list
+
+Build in the order of `docs/roadmap.md`.
+
+- Free tiers only (Supabase, Vercel, EAS, Expo push). Don't sign up for or configure paid services.
+- Don't add dependencies beyond what the current task needs.
+
+## How we work
+
+- Work on a short-lived branch per task (e.g. `m1-nfc-read`); merging it yourself is fine. Don't commit straight to `main`.
+- Plan before multi-file changes and wait for approval of the plan.
+- Tests first for logic (`packages/shared`) and for every table's RLS. Never edit a test to make it pass.
+- Never read, create or modify `.env` files with real values. `.env.example` holds variable names only.
+- Before saying a task is done, run `npm run check` (typecheck, lint, tests) from the root and show the output.
+
+## Stack
+
+- npm workspaces monorepo, TypeScript strict, no `any` (lint enforces it).
+- `apps/web`: Next.js, Tailwind. The grocery list (PWA, mobile-first), the desktop dashboard, and the token API for Shortcuts (`src/app/api/`). Read `apps/web/AGENTS.md` before writing Next.js code.
+- `apps/mobile`: Expo, deferred (ADR 0004). Don't build features here until the roadmap says so. Read `apps/mobile/AGENTS.md` before touching Expo APIs.
+- `packages/shared`: types and pure logic both apps use (prediction, tag parsing). Ships TypeScript source; no React, no platform APIs. Apps import from `@taptracker/shared` only, never its internal paths.
+- `supabase/`: Postgres, Auth, Edge Functions, `pg_cron`. Schema changes only through migrations in `supabase/migrations/`.
+- Prefer plain functions and plain objects over classes. Tests sit next to the code they test.
+
+## Structure
+
+```
+apps/mobile/src/app/       routes only, kept thin
+apps/mobile/src/features/  one folder per area (list, tags, notifications)
+apps/web/src/app/          routes only, kept thin
+apps/web/src/features/     one folder per area
+packages/shared/src/       shared logic, exported through src/index.ts
+supabase/                  migrations, RLS tests, edge functions
+docs/                      roadmap.md, adr/
+```
+
+## Read before you build
+
+- NFC stickers, what a tap does, tag URLs: ADR 0001
+- predictions, check-offs, public data sources: ADR 0002
+- households, members, tables, RLS: ADR 0003
+- PWA, Shortcuts, token API, reminders, hosting: ADR 0004
+
+Don't quietly undo an accepted ADR: write a new one that replaces it.
+
+## Non-negotiable rule
+
+One household never sees another household's data. Every table carries `household_id` with row-level security, and each new table ships with a test proving a member of household A can't read or write household B's rows.
+
+## Lessons
+
+Add one line here whenever an agent makes a mistake we don't want repeated.
