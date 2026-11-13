@@ -8,7 +8,7 @@ Each milestone ends with something you can use on your own iPhone. First client:
 | **M2 · Tap to add**  | Tapping a sticker adds its item to the list silently through Shortcuts, with an "added" notification. Tokens and stickers are managed on a "Connect Shortcuts" page. Siri can add by voice.              |
 | **M3 · Predictions** | Each item shows "usually bought every N days" and a predicted run-out date. New items get a starting estimate from public data. A nightly job recomputes predictions (ADR 0002).                         |
 | **M4 · Reminders**   | A daily Shortcuts automation notifies you of items running low and offers to add them. Then web push for the installed PWA.                                                                              |
-| **Later**            | Native Expo app (once the Apple Developer account is worth paying for), household invites, barcode/product search (Open Food Facts), history charts.                                                     |
+| **Later**            | Native Expo app (once the Apple Developer account is worth paying for), household invites, barcode/product search (Open Food Facts), history charts, text household members when something is added to the list (SMS costs money per message and needs phone-number consent; compare with free push first).                                                     |
 
 ## M1 tasks
 
