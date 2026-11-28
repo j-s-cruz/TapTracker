@@ -11,8 +11,8 @@ The phone this is built on first is an iPhone, and development happens on Window
 - **The grocery list is the Next.js app, installed as a PWA.** Mobile-first layout, a web app manifest (`display: standalone`) and Apple web app metadata, so "Add to Home Screen" gives a full-screen app with its own icon. The same pages, wider, are the desktop dashboard.
 - **Manual add is the main way in.** One "Add item…" box at the top of the list, autocompleting from the household's items, with free text for one-offs, optional quantity and note.
 - **Sticker taps go through iOS Shortcuts** (ADR 0001): one "TapTracker Add" shortcut, plus one NFC automation per sticker set to run immediately.
-- **Token API for Shortcuts.** Shortcuts can't use the web sign-in, so it sends a personal access token:
-  - `POST /api/list` with `{ tagId }` or `{ text }`: add to the list (also used by Siri: "add eggs to TapTracker"). Replies with a one-line message for the shortcut's notification.
+- **Token API for Shortcuts.** Shortcuts can't use the web sign-in, so it sends a personal access token (called an access key since ADR 0005, which also sets how keys are checked):
+  - `POST /api/list` with `{ tagId }` or `{ input }` (ADR 0005): add to the list (also used by Siri: "add eggs to TapTracker"). Replies with a one-line message for the shortcut's notification.
   - `GET /api/running-low`: items predicted to run out soon, for a daily Shortcuts reminder.
   - Tokens are generated on a "Connect Shortcuts" page, shown once, stored hashed, revocable.
 - **Reminders, in two steps:** first a daily time-of-day Shortcuts automation that calls `GET /api/running-low` and shows a notification; later, web push for the installed PWA (iOS 16.4+).

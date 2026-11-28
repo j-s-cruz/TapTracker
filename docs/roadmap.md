@@ -22,8 +22,16 @@ Each milestone ends with something you can use on your own iPhone. First client:
 
 ## M2 tasks
 
-1. `personal_access_tokens` (hashed) + `tags` + `tag_taps` tables, with RLS and tests.
-2. `POST /api/list` (`{ tagId }` or `{ text }`), token-authenticated, refusing duplicates (ADR 0001).
-3. "Connect Shortcuts" page: create/revoke tokens, link stickers to items, step-by-step setup.
-4. Shared "TapTracker Add" shortcut (iCloud link) and the per-sticker automation steps.
-5. Write the first stickers with `https://taptracker.vercel.app/t/<tagId>`.
+Access keys are what earlier docs call personal access tokens (ADR 0005).
+
+**M2a · Keys, API and Siri**
+
+1. `access_keys` (hashed) with RLS and tests; `add_from_token` checks a key and adds to its household's list (ADR 0005). ✓ (local)
+2. `POST /api/list` with `{ input }`, key-authenticated, replying "already on your list" for duplicates (ADR 0001). ✓ (local)
+3. "Connect Shortcuts" page: create/revoke keys, step-by-step setup of the "Add to TapTracker" shortcut for Siri. ✓ (local)
+
+**M2b · Stickers**
+
+4. `tags` + `tag_taps` tables with RLS and tests; `{ tagId }` on `POST /api/list`; link stickers to items on the Connect Shortcuts page.
+5. The per-sticker NFC automation steps, and the `/t/<tagId>` page for background tag reading (ADR 0001).
+6. Write the first stickers with `https://taptracker.vercel.app/t/<tagId>`.

@@ -34,6 +34,51 @@ export type Database = {
   };
   public: {
     Tables: {
+      access_keys: {
+        Row: {
+          created_at: string;
+          household_id: string;
+          id: string;
+          key_hash: string;
+          key_prefix: string;
+          last_used_at: string | null;
+          name: string;
+          revoked_at: string | null;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          household_id: string;
+          id?: string;
+          key_hash: string;
+          key_prefix: string;
+          last_used_at?: string | null;
+          name: string;
+          revoked_at?: string | null;
+          user_id: string;
+        };
+        Update: {
+          created_at?: string;
+          household_id?: string;
+          id?: string;
+          key_hash?: string;
+          key_prefix?: string;
+          last_used_at?: string | null;
+          name?: string;
+          revoked_at?: string | null;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "access_keys_household_id_fkey";
+            columns: ["household_id"];
+            isOneToOne: false;
+            referencedRelation: "households";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       household_members: {
         Row: {
           created_at: string;
@@ -284,7 +329,10 @@ export type Database = {
       };
     };
     Functions: {
+      add_from_token: { Args: { input: string; key: string }; Returns: string };
       check_off_list_entry: { Args: { entry_id: string }; Returns: undefined };
+      create_access_key: { Args: { key_name: string }; Returns: string };
+      revoke_access_key: { Args: { key_id: string }; Returns: undefined };
       uncheck_list_entry: { Args: { entry_id: string }; Returns: undefined };
     };
     Enums: {

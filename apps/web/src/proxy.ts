@@ -37,8 +37,9 @@ function withCookies(redirect: NextResponse, from: NextResponse): NextResponse {
 
 export const config = {
   matcher: [
-    // Everything except Next.js internals and the files a Home Screen install and the
-    // browser fetch without a session: the manifest, icons and other static images.
-    "/((?!_next/static|_next/image|manifest.webmanifest|icon|apple-icon|.*\\.(?:png|jpg|jpeg|gif|svg|ico|webp)$).*)",
+    // Everything except Next.js internals, the token API (Shortcuts sends an access key, not
+    // a session: ADR 0005) and the files a Home Screen install and the browser fetch without
+    // a session: the manifest, icons and other static images.
+    "/((?!_next/static|_next/image|api/|manifest.webmanifest|icon|apple-icon|.*\\.(?:png|jpg|jpeg|gif|svg|ico|webp)$).*)",
   ],
 };
