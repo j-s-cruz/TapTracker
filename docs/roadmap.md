@@ -24,11 +24,11 @@ Each milestone ends with something you can use on your own iPhone. First client:
 
 Access keys are what earlier docs call personal access tokens (ADR 0005).
 
-**M2a · Keys, API and Siri**
+**M2a · Keys, API and Siri** (done 2026-11-28: live, Siri shortcut tested on the iPhone)
 
-1. `access_keys` (hashed) with RLS and tests; `add_from_token` checks a key and adds to its household's list (ADR 0005). ✓ (local)
-2. `POST /api/list` with `{ input }`, key-authenticated, replying "already on your list" for duplicates (ADR 0001). ✓ (local)
-3. "Connect Shortcuts" page: create/revoke keys, step-by-step setup of the "Add to TapTracker" shortcut for Siri. ✓ (local)
+1. `access_keys` (hashed) with RLS and tests; `add_from_token` checks a key and adds to its household's list (ADR 0005). ✓
+2. `POST /api/list` with `{ input }`, key-authenticated, replying "already on your list" for duplicates (ADR 0001). ✓
+3. "Connect Shortcuts" page: create/revoke keys, step-by-step setup of the "Add to TapTracker" shortcut for Siri. ✓
 
 **M2b · Stickers**
 
