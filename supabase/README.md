@@ -86,7 +86,7 @@ create policy <things>_select on public.<things>
 - Helpers go in `private`. Functions the app calls go in `public`, with `security definer`, `set search_path = ''` and schema-qualified names.
 - Check the caller's household inside the function, first.
 - `revoke execute … from public, anon, service_role;` then `grant execute … to authenticated;`.
-- The one function `anon` may call is `add_from_token`, for Shortcuts' access keys (ADR 0005). `010-structure.sql` fails if any other function is open to `anon`.
+- The functions `anon` may call are `add_from_token` and `add_tag_from_token`, for Shortcuts' access keys (ADR 0005, ADR 0006). `010-structure.sql` fails if any other function is open to `anon`.
 
 ## Tests
 

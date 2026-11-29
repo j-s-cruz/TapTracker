@@ -286,6 +286,116 @@ export type Database = {
           },
         ];
       };
+      tag_taps: {
+        Row: {
+          added: boolean;
+          household_id: string;
+          id: string;
+          item_id: string;
+          tag_id: string | null;
+          tapped_at: string;
+          tapped_by: string | null;
+          via: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          added: boolean;
+          household_id: string;
+          id?: string;
+          item_id: string;
+          tag_id?: string | null;
+          tapped_at?: string;
+          tapped_by?: string | null;
+          via: string;
+        };
+        Update: {
+          added?: boolean;
+          household_id?: string;
+          id?: string;
+          item_id?: string;
+          tag_id?: string | null;
+          tapped_at?: string;
+          tapped_by?: string | null;
+          via?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "tag_taps_household_id_fkey";
+            columns: ["household_id"];
+            isOneToOne: false;
+            referencedRelation: "households";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "tag_taps_item_fkey";
+            columns: ["household_id", "item_id"];
+            isOneToOne: false;
+            referencedRelation: "item_history";
+            referencedColumns: ["household_id", "item_id"];
+          },
+          {
+            foreignKeyName: "tag_taps_item_fkey";
+            columns: ["household_id", "item_id"];
+            isOneToOne: false;
+            referencedRelation: "items";
+            referencedColumns: ["household_id", "id"];
+          },
+          {
+            foreignKeyName: "tag_taps_tag_fkey";
+            columns: ["household_id", "tag_id"];
+            isOneToOne: false;
+            referencedRelation: "tags";
+            referencedColumns: ["household_id", "tag_id"];
+          },
+        ];
+      };
+      tags: {
+        Row: {
+          created_at: string;
+          created_by: string | null;
+          household_id: string;
+          item_id: string;
+          tag_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          created_by?: string | null;
+          household_id: string;
+          item_id: string;
+          tag_id: string;
+        };
+        Update: {
+          created_at?: string;
+          created_by?: string | null;
+          household_id?: string;
+          item_id?: string;
+          tag_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "tags_household_id_fkey";
+            columns: ["household_id"];
+            isOneToOne: false;
+            referencedRelation: "households";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "tags_item_fkey";
+            columns: ["household_id", "item_id"];
+            isOneToOne: false;
+            referencedRelation: "item_history";
+            referencedColumns: ["household_id", "item_id"];
+          },
+          {
+            foreignKeyName: "tags_item_fkey";
+            columns: ["household_id", "item_id"];
+            isOneToOne: false;
+            referencedRelation: "items";
+            referencedColumns: ["household_id", "id"];
+          },
+        ];
+      };
     };
     Views: {
       item_history: {
@@ -330,6 +440,11 @@ export type Database = {
     };
     Functions: {
       add_from_token: { Args: { input: string; key: string }; Returns: string };
+      add_tag: { Args: { tag: string }; Returns: string };
+      add_tag_from_token: {
+        Args: { key: string; tag: string };
+        Returns: string;
+      };
       check_off_list_entry: { Args: { entry_id: string }; Returns: undefined };
       create_access_key: { Args: { key_name: string }; Returns: string };
       revoke_access_key: { Args: { key_id: string }; Returns: undefined };

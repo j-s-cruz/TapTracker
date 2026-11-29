@@ -48,6 +48,7 @@ docs/                      roadmap.md, adr/
 - predictions, check-offs, public data sources: ADR 0002
 - households, members, tables, RLS: ADR 0003
 - PWA, Shortcuts, token API, reminders, hosting: ADR 0004
+- access keys, the token API, sticker taps: ADR 0005, ADR 0006
 
 Don't quietly undo an accepted ADR: write a new one that replaces it.
 
@@ -62,3 +63,4 @@ Add one line here whenever an agent makes a mistake we don't want repeated.
 - The Next.js dev server on Windows can miss edits to `globals.css` (new theme tokens silently missing, e.g. white-on-white buttons). If styles look stale, restart the dev server before debugging the CSS.
 - Don't delete branches, even merged ones, unless the user says so.
 - Supabase CLI 3.x: `db push` and `migration list` target the local stack by default. Use `--remote` for the hosted project, and confirm with `migration list --remote` before saying migrations are live.
+- In the in-app browser with its pane hidden, pages stay on their Suspense fallback (React reveals streamed content on an animation frame, which a hidden pane never paints). Take a screenshot to force frames before debugging. A fresh git worktree also needs its own `npm ci`, or imports resolve to the main checkout's packages.

@@ -3,7 +3,7 @@
 
 import type { ReactNode } from "react";
 
-export const API_URL = "https://taptracker.vercel.app/api/list";
+import { API_URL } from "./site";
 
 const STEPS: { title: string; body: ReactNode }[] = [
   {
@@ -24,7 +24,7 @@ const STEPS: { title: string; body: ReactNode }[] = [
         the bottom on older iOS) and turn on <b>Show in Share Sheet</b>. In the{" "}
         <b>Receive … input</b> block that appears at the top, set the input type
         to <b>Text</b> only and <b>If there’s no input</b> to <b>Continue</b>.
-        Stickers will send their item this way later.
+        Sticker automations send their sticker this way.
       </>
     ),
   },

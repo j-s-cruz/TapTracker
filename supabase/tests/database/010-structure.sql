@@ -58,13 +58,13 @@ select ok(
 );
 
 select has_schema('private', 'the private schema for helpers exists');
--- The one exception: Shortcuts call add_from_token with an access key and no session (ADR 0005).
+-- The exceptions: Shortcuts call these with an access key and no session (ADR 0005, ADR 0006).
 select set_eq(
   $$ select p.oid::regprocedure::text from pg_proc p
      where p.pronamespace in ('public'::regnamespace, 'private'::regnamespace)
        and has_function_privilege('anon', p.oid, 'execute') $$,
-  array['add_from_token(text,text)'],
-  'anon can execute add_from_token and no other function in public or private'
+  array['add_from_token(text,text)', 'add_tag_from_token(text,text)'],
+  'anon can execute add_from_token and add_tag_from_token, no other function in public or private'
 );
 
 select * from finish();
