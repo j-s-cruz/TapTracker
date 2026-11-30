@@ -44,6 +44,6 @@ Each task is its own PR into the `m3` branch. Once all of M3 is done, one final 
 2. Decisions: ADR 0007 and these docs. ✓
 3. Prediction logic in `packages/shared`: optional starting estimates, calendar days in the household's time zone, and the wording states. Tests first. ✓
 4. Database: the purchase history view, and household settings with the function that saves them. Cross-household tests first. ✓
-5. Household page: number of people and time zone.
+5. Household page: number of people and time zone. ✓
 6. Items page: predictions from check-offs.
 7. Milk's starting estimate, with name matching, pack sizes and corrections. Only if the original Statistics Canada table confirms the figure; otherwise, M3 ships without it (ADR 0007).
