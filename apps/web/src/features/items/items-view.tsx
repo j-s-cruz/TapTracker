@@ -36,10 +36,12 @@ export function ItemsView({ data }: { data: ItemPredictions }) {
 function TimeZoneLink({ note }: { note: TimeZoneNote }) {
   if (note === null) return null;
   return (
-    <p>
-      {note === "not-set"
-        ? "Using UTC."
-        : "Your saved time zone isn’t supported, so this page uses UTC."}{" "}
+    <p className="flex flex-wrap items-center gap-x-1.5">
+      <span>
+        {note === "not-set"
+          ? "Using UTC."
+          : "Your saved time zone isn’t supported, so this page uses UTC."}
+      </span>
       <Link
         href="/settings/household"
         className="inline-flex min-h-11 items-center font-medium text-brand-ink underline underline-offset-2"
