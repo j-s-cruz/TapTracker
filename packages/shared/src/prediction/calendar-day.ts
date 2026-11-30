@@ -22,7 +22,18 @@ export function formatDay(day: number): string {
   return new Date(day * DAY_MS).toISOString().slice(0, 10);
 }
 
+/** Kept by time zone, because making one is slow and a page needs several per item. */
+const dateFormats = new Map<string, Intl.DateTimeFormat>();
+
 function dateFormat(timeZone: string): Intl.DateTimeFormat {
+  const known = dateFormats.get(timeZone);
+  if (known) return known;
+  const format = newDateFormat(timeZone);
+  dateFormats.set(timeZone, format);
+  return format;
+}
+
+function newDateFormat(timeZone: string): Intl.DateTimeFormat {
   try {
     return new Intl.DateTimeFormat("en-US", {
       timeZone,
