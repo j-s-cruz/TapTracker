@@ -42,7 +42,7 @@ Each task is its own PR into the `m3` branch. Once all of M3 is done, one final 
 
 1. Research on Canadian data for starting estimates (`docs/research/canadian-grocery-data.md`). ✓
 2. Decisions: ADR 0007 and these docs. ✓
-3. Prediction logic in `packages/shared`: optional starting estimates, calendar days in the household's time zone, and the wording states. Tests first.
+3. Prediction logic in `packages/shared`: optional starting estimates, calendar days in the household's time zone, and the wording states. Tests first. ✓
 4. Database: the purchase history view, and household settings with the function that saves them. Cross-household tests first.
 5. Household page: number of people and time zone.
 6. Items page: predictions from check-offs.
