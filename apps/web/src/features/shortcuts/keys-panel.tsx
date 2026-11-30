@@ -1,16 +1,24 @@
 "use client";
 
-import { useState, useTransition, type FormEvent } from "react";
+import {
+  useLayoutEffect,
+  useRef,
+  useState,
+  useTransition,
+  type FormEvent,
+} from "react";
 import { createKey, revokeKey } from "./actions";
 import { describeKeyUse } from "./keys";
 import type { ShortcutsPageData } from "./queries";
+
+const DEFAULT_NAME = "My iPhone";
 
 /**
  * Create, see and revoke access keys (ADR 0005). A new key is shown once, with a copy button;
  * after that only its first characters are ever shown.
  */
 export function KeysPanel({ data }: { data: ShortcutsPageData }) {
-  const [name, setName] = useState("My iPhone");
+  const [name, setName] = useState(DEFAULT_NAME);
   const [newKey, setNewKey] = useState<{ name: string; key: string } | null>(
     null,
   );
@@ -19,11 +27,26 @@ export function KeysPanel({ data }: { data: ShortcutsPageData }) {
   const [confirming, setConfirming] = useState<string | null>(null);
   const [pending, startTransition] = useTransition();
 
+  // Next.js hides this page when you leave it, keeping its state even if someone else signs in
+  // (Cache Components). Forget the new key and the typed name, so neither can come back.
+  const visit = useRef(0);
+  useLayoutEffect(
+    () => () => {
+      visit.current += 1;
+      setNewKey(null);
+      setName(DEFAULT_NAME);
+    },
+    [],
+  );
+
   function create(event: FormEvent) {
     event.preventDefault();
     setError(null);
+    const createdDuring = visit.current;
     startTransition(async () => {
       const result = await createKey({ name });
+      // Left the page since: the key is in the list, to revoke, but is never shown.
+      if (visit.current !== createdDuring) return;
       if (!result.ok) {
         setError(result.error);
         return;
