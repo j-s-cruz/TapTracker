@@ -4,9 +4,9 @@ Smart grocery list: add items by typing or by tapping an NFC sticker, check them
 
 Vocabulary: a sticker **tap** adds an item to the list; a **check-off** means it was bought and is what predictions learn from.
 
-## Current stage: M2, tap to add
+## Current stage: M3, predictions
 
-M1 (the list) is live at https://taptracker.vercel.app and tested on the iPhone.
+M1 (the list) is live at https://taptracker.vercel.app and tested on the iPhone. M2 is live too and its Siri shortcut is tested on the iPhone, but real stickers haven't been written or tested yet (roadmap, M2 task 6).
 
 Build in the order of `docs/roadmap.md`.
 
@@ -16,6 +16,7 @@ Build in the order of `docs/roadmap.md`.
 ## How we work
 
 - Work on a short-lived branch per task (e.g. `m1-nfc-read`); merging it yourself is fine. Don't commit straight to `main`.
+- **M3 only:** start each task branch from `m3` and open its PR into `m3`. Agents merge a PR only when the user says so. One final PR then merges `m3` into `main`, which deploys the site, so the hosted migrations go first, with the user's OK (`supabase/README.md`).
 - Plan before multi-file changes and wait for approval of the plan.
 - Tests first for logic (`packages/shared`) and for every table's RLS. Never edit a test to make it pass.
 - Never read, create or modify `.env` files with real values. `.env.example` holds variable names only.
@@ -39,13 +40,13 @@ apps/web/src/app/          routes only, kept thin
 apps/web/src/features/     one folder per area
 packages/shared/src/       shared logic, exported through src/index.ts
 supabase/                  migrations, RLS tests, edge functions
-docs/                      roadmap.md, adr/
+docs/                      roadmap.md, adr/, research/
 ```
 
 ## Read before you build
 
 - NFC stickers, what a tap does, tag URLs: ADR 0001
-- predictions, check-offs, public data sources: ADR 0002
+- predictions, check-offs, starting estimates, household settings: ADR 0007, then ADR 0002 for the parts that still apply; research in `docs/research/canadian-grocery-data.md`
 - households, members, tables, RLS: ADR 0003
 - PWA, Shortcuts, token API, reminders, hosting: ADR 0004
 - access keys, the token API, sticker taps: ADR 0005, ADR 0006
