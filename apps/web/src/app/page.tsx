@@ -51,6 +51,18 @@ function AccountMenu({ email }: { email: string | null }) {
       <div className="absolute right-0 z-20 mt-1 w-60 rounded-2xl border border-zinc-200 bg-white p-2 shadow-lg dark:border-zinc-700 dark:bg-zinc-900">
         <p className="truncate px-3 py-2 text-sm text-zinc-500">{email}</p>
         <Link
+          href="/items"
+          className="block rounded-xl px-3 py-2.5 active:bg-zinc-100 dark:active:bg-zinc-800"
+        >
+          Items
+        </Link>
+        <Link
+          href="/settings/household"
+          className="block rounded-xl px-3 py-2.5 active:bg-zinc-100 dark:active:bg-zinc-800"
+        >
+          Household
+        </Link>
+        <Link
           href="/settings/shortcuts"
           className="block rounded-xl px-3 py-2.5 active:bg-zinc-100 dark:active:bg-zinc-800"
         >

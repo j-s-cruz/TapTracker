@@ -1,6 +1,8 @@
 # ADR 0003: Data belongs to a household, enforced by row-level security
 
-Status: accepted · 2026-11-12
+Status: accepted · 2026-11-12 · partly replaced by [ADR 0007](0007-predictions-on-load.md) (2026-11-30)
+
+> **Replaced by ADR 0007:** there's no `predictions` table, and no prediction job that uses the service key. ADR 0007 also adds household settings, changed only through a database function, so members still can't edit `households` directly. The original text is kept below.
 
 ## Context
 

@@ -1,6 +1,8 @@
 # ADR 0002: Restock prediction learns from check-offs, blended with a public-data prior
 
-Status: accepted · 2026-11-12
+Status: accepted · 2026-11-12 · partly replaced by [ADR 0007](0007-predictions-on-load.md) (2026-11-30)
+
+> **Replaced by ADR 0007:** the public data sources under "Prior", the shelf-life cap, the nightly job and stored `predicted_runout_at`, and the seeded lookup table. The sticker-tap refinement moves from M3 to later. The moving average and 4-interval blend still apply; the blend is used only when there's a starting estimate. The original text is kept below.
 
 ## Context
 

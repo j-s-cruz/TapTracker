@@ -2,14 +2,14 @@
 
 Each milestone ends with something you can use on your own iPhone. First client: the web app as a PWA, plus iOS Shortcuts for sticker taps (ADR 0004).
 
-| Milestone            | Done when                                                                                                                                                                                                                                                         |
-| -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **M1 · The list**    | Sign in on the iPhone, add the app to the Home Screen, add items by typing (autocomplete, free-text one-offs) and check them off in the store. Deployed to Vercel + hosted Supabase, with household RLS.                                                          |
-| **M2 · Tap to add**  | Tapping a sticker adds its item to the list silently through Shortcuts, with an "added" notification. Tokens and stickers are managed on a "Connect Shortcuts" page. Siri can add by voice.                                                                       |
-| **M3 · Predictions** | Each item shows "usually bought every N days" and a predicted run-out date. New items get a starting estimate from public data. A nightly job recomputes predictions (ADR 0002).                                                                                  |
-| **M4 · Reminders**   | A daily Shortcuts automation notifies you of items running low and offers to add them. Then web push for the installed PWA.                                                                                                                                       |
-| **Faster adding**    | After M3, building on the Add screen (task 4b): bundles that add several items at once ("Taco night"), barcode scan and product search via Open Food Facts (a JS scanner library, since iPhone Safari has no built-in barcode detection).                         |
-| **Later**            | Native Expo app (once the Apple Developer account is worth paying for), household invites, history charts, text household members when something is added to the list (SMS costs money per message and needs phone-number consent; compare with free push first). |
+| Milestone            | Done when                                                                                                                                                                                                                                                                                                                                           |
+| -------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **M1 · The list**    | Sign in on the iPhone, add the app to the Home Screen, add items by typing (autocomplete, free-text one-offs) and check them off in the store. Deployed to Vercel + hosted Supabase, with household RLS.                                                                                                                                            |
+| **M2 · Tap to add**  | Tapping a sticker adds its item to the list silently through Shortcuts, with an "added" notification. Tokens and stickers are managed on a "Connect Shortcuts" page. Siri can add by voice.                                                                                                                                                         |
+| **M3 · Predictions** | An Items page shows how often each item is bought and when it may run out, once there's enough history. Predictions are calculated when the page loads (ADR 0007). Every item learns only from check-offs; M3 has no starting estimates.                                                                                                            |
+| **M4 · Reminders**   | A daily Shortcuts automation notifies you of items running low and offers to add them. Then web push for the installed PWA.                                                                                                                                                                                                                         |
+| **Faster adding**    | After M3, building on the Add screen (task 4b): bundles that add several items at once ("Taco night"), barcode scan and product search via Open Food Facts (a JS scanner library, since iPhone Safari has no built-in barcode detection).                                                                                                           |
+| **Later**            | Native Expo app (once the Apple Developer account is worth paying for), household invites, history charts, milk's starting estimate and the number of people it needs (M3 task 7, ADR 0007), text household members when something is added to the list (SMS costs money per message and needs phone-number consent; compare with free push first). |
 
 ## M1 tasks (done 2026-11-13)
 
@@ -35,3 +35,15 @@ Access keys are what earlier docs call personal access tokens (ADR 0005).
 4. `tags` + `tag_taps` tables with RLS and tests; `{ tagId }` on `POST /api/list`; link stickers to items on the Connect Shortcuts page. ✓
 5. The per-sticker NFC automation steps, and the `/t/<tagId>` page for background tag reading (ADR 0001). The automation sends the sticker URL through the same shortcut (ADR 0006). ✓
 6. Write the first stickers with `https://taptracker.vercel.app/t/<tagId>`.
+
+## M3 tasks
+
+Each task is its own PR into the `m3` branch. Once all of M3 is done, one final PR merges `m3` into `main`. The hosted migrations go first (`supabase/README.md`).
+
+1. Research on Canadian data for starting estimates (`docs/research/canadian-grocery-data.md`). ✓
+2. Decisions: ADR 0007 and these docs. ✓
+3. Prediction logic in `packages/shared`: optional starting estimates, calendar days in the household's time zone, and the wording states. Tests first. ✓
+4. Database: the purchase history view, and household settings with the function that saves them. Cross-household tests first. ✓
+5. Household page: number of people and time zone. The number of people is now hidden, because nothing uses it without a starting estimate. ✓
+6. Items page: predictions from check-offs. ✓
+7. Milk's starting estimate, with name matching, pack sizes and corrections. **Skipped for M3 (2026-11-30) and moved to Later.** It still needs the original Statistics Canada table to confirm its figure (ADR 0007).

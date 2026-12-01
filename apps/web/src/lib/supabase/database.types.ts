@@ -112,19 +112,25 @@ export type Database = {
       households: {
         Row: {
           created_at: string;
+          household_size: number | null;
           id: string;
           name: string;
+          time_zone: string | null;
         };
         ComputedFields: never;
         Insert: {
           created_at?: string;
+          household_size?: number | null;
           id?: string;
           name?: string;
+          time_zone?: string | null;
         };
         Update: {
           created_at?: string;
+          household_size?: number | null;
           id?: string;
           name?: string;
+          time_zone?: string | null;
         };
         Relationships: [];
       };
@@ -224,6 +230,13 @@ export type Database = {
             foreignKeyName: "list_entries_item_fkey";
             columns: ["household_id", "item_id"];
             isOneToOne: false;
+            referencedRelation: "item_purchase_history";
+            referencedColumns: ["household_id", "item_id"];
+          },
+          {
+            foreignKeyName: "list_entries_item_fkey";
+            columns: ["household_id", "item_id"];
+            isOneToOne: false;
             referencedRelation: "items";
             referencedColumns: ["household_id", "id"];
           },
@@ -268,6 +281,13 @@ export type Database = {
             columns: ["household_id", "item_id"];
             isOneToOne: false;
             referencedRelation: "item_history";
+            referencedColumns: ["household_id", "item_id"];
+          },
+          {
+            foreignKeyName: "restock_events_item_fkey";
+            columns: ["household_id", "item_id"];
+            isOneToOne: false;
+            referencedRelation: "item_purchase_history";
             referencedColumns: ["household_id", "item_id"];
           },
           {
@@ -337,6 +357,13 @@ export type Database = {
             foreignKeyName: "tag_taps_item_fkey";
             columns: ["household_id", "item_id"];
             isOneToOne: false;
+            referencedRelation: "item_purchase_history";
+            referencedColumns: ["household_id", "item_id"];
+          },
+          {
+            foreignKeyName: "tag_taps_item_fkey";
+            columns: ["household_id", "item_id"];
+            isOneToOne: false;
             referencedRelation: "items";
             referencedColumns: ["household_id", "id"];
           },
@@ -391,6 +418,13 @@ export type Database = {
             foreignKeyName: "tags_item_fkey";
             columns: ["household_id", "item_id"];
             isOneToOne: false;
+            referencedRelation: "item_purchase_history";
+            referencedColumns: ["household_id", "item_id"];
+          },
+          {
+            foreignKeyName: "tags_item_fkey";
+            columns: ["household_id", "item_id"];
+            isOneToOne: false;
             referencedRelation: "items";
             referencedColumns: ["household_id", "id"];
           },
@@ -437,6 +471,27 @@ export type Database = {
           },
         ];
       };
+      item_purchase_history: {
+        Row: {
+          category: string | null;
+          household_id: string;
+          item_id: string;
+          last_quantity: number | null;
+          name: string;
+          package_size: string | null;
+          recent_purchases: string[] | null;
+        };
+        ComputedFields: never;
+        Relationships: [
+          {
+            foreignKeyName: "items_household_id_fkey";
+            columns: ["household_id"];
+            isOneToOne: false;
+            referencedRelation: "households";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
     };
     Functions: {
       add_from_token: { Args: { input: string; key: string }; Returns: string };
@@ -449,6 +504,10 @@ export type Database = {
       create_access_key: { Args: { key_name: string }; Returns: string };
       revoke_access_key: { Args: { key_id: string }; Returns: undefined };
       uncheck_list_entry: { Args: { entry_id: string }; Returns: undefined };
+      update_household_settings: {
+        Args: { household: string; people?: number; zone?: string };
+        Returns: undefined;
+      };
     };
     Enums: {
       [_ in never]: never;
