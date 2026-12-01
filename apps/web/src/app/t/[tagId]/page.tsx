@@ -27,6 +27,8 @@ export default function StickerPage({ params }: PageProps<"/t/[tagId]">) {
 }
 
 async function Tap({ params }: Pick<PageProps<"/t/[tagId]">, "params">) {
-  const [, { tagId }] = await Promise.all([getCurrentUser(), params]);
-  return <TapResult tagId={tagId} />;
+  const [user, { tagId }] = await Promise.all([getCurrentUser(), params]);
+  // Next.js keeps this page's state after you leave, even if someone else signs in (Cache
+  // Components). The key gives each person their own tap and never shows them another's.
+  return <TapResult key={user.id} tagId={tagId} />;
 }
