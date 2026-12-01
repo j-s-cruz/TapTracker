@@ -1,6 +1,8 @@
 # ADR 0005: Shortcuts sign in with an access key, checked by a database function
 
-Status: accepted · 2026-11-27
+Status: accepted · 2026-11-27 · partly replaced by [ADR 0008](0008-reminder-keys.md) (2026-12-01)
+
+> **Replaced by ADR 0008:** "It can only add to the list" and "it can't read anything" don't apply to reminder keys. Even an add-only key can find out whether an item is on the list, because adding it can reply "already on your list". `anon` can also execute `running_low_from_token`. The original text is kept below.
 
 Replaces three details of earlier ADRs: the "service key for the token API" line in ADR 0003, the name "personal access tokens" in ADR 0003 and ADR 0004, and the shortcut's name "TapTracker Add" in ADR 0001 and ADR 0004.
 

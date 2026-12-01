@@ -47,3 +47,16 @@ Each task is its own PR into the `m3` branch. Once all of M3 is done, one final 
 5. Household page: number of people and time zone. The number of people is now hidden, because nothing uses it without a starting estimate. ✓
 6. Items page: predictions from check-offs. ✓
 7. Milk's starting estimate, with name matching, pack sizes and corrections. **Skipped for M3 (2026-11-30) and moved to Later.** It still needs the original Statistics Canada table to confirm its figure (ADR 0007).
+
+## M4 tasks
+
+**M4a · Shortcuts reminders** (approved 2026-12-01). Each task is its own PR into `main`. The hosted migration goes after task 2 is merged and before tasks 3 and 4 are (`supabase/README.md`).
+
+1. Decisions: ADR 0008 and these docs.
+2. Database: reminder keys and `running_low_from_token`. Cross-household tests first.
+3. The running-low rule in `packages/shared`, and `GET /api/running-low`. Tests first.
+4. Connect Shortcuts page: choose the kind of key, and the steps for the "Check TapTracker" and "Restock TapTracker" shortcuts. Try the steps on an iPhone before writing them up.
+
+Then use it for about two weeks, and note which reminders were useful, wrong or too frequent.
+
+**M4b · Web push** (not approved). It needs its own plan and ADR after the M4a trial.
