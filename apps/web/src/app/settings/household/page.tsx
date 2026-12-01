@@ -9,7 +9,7 @@ import { getHouseholdSettings } from "@/features/households/settings-queries";
 
 export const metadata: Metadata = { title: "Household · TapTracker" };
 
-// Household settings (M3 task 5; ADR 0007): number of people and time zone.
+// Household settings (M3 task 5; ADR 0007): the time zone. The number of people is hidden.
 export default function HouseholdPage() {
   return (
     <main className="mx-auto flex w-full max-w-md flex-1 flex-col gap-6 px-4 pt-[max(1rem,env(safe-area-inset-top))] pb-[max(2rem,env(safe-area-inset-bottom))]">
@@ -24,7 +24,7 @@ export default function HouseholdPage() {
         <h1 className="text-2xl font-semibold">Household</h1>
       </header>
       <p className="text-zinc-600 dark:text-zinc-400">
-        Everyone in your household shares these settings.
+        Everyone in your household shares this setting.
       </p>
       {/* Reads the session, so it streams in behind the boundary (Cache Components). */}
       <Suspense

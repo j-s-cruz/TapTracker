@@ -11,7 +11,6 @@ import {
 } from "react";
 import {
   groupTimeZones,
-  MAX_HOUSEHOLD_SIZE,
   suggestTimeZone,
   type HouseholdSettings,
 } from "./settings";
@@ -21,11 +20,15 @@ import {
   type SaveResult,
 } from "./settings-actions";
 
-const SIZES = Array.from({ length: MAX_HOUSEHOLD_SIZE }, (_, i) => i + 1);
+type TimeZoneChange = Partial<Pick<HouseholdSettings, "timeZone">>;
 
 /**
- * The household's number of people and time zone (ADR 0007). Both are optional and are saved
- * together. The device's time zone is only a suggestion: nothing is saved until Save.
+ * The household's time zone (ADR 0007), which is optional. The device's time zone is only a
+ * suggestion: nothing is saved until Save.
+ *
+ * The number of people is hidden because nothing uses it until there's a starting estimate.
+ * It's saved together with the time zone, and leaving it out would clear it, so saving always
+ * sends back the saved value.
  */
 export function HouseholdSettingsForm({
   settings,
@@ -36,8 +39,9 @@ export function HouseholdSettingsForm({
   timeZones: string[];
 }) {
   // Only this visit's changes. Everything else comes from `settings`, so it stays up to date.
-  const [changes, setChanges] = useState<Partial<HouseholdSettings>>({});
-  const { householdSize, timeZone } = { ...settings, ...changes };
+  const [changes, setChanges] = useState<TimeZoneChange>({});
+  const { householdSize } = settings;
+  const { timeZone } = { ...settings, ...changes };
   const [saved, setSaved] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [pending, startTransition] = useTransition();
@@ -62,10 +66,10 @@ export function HouseholdSettingsForm({
   );
 
   /** Any change makes the last result out of date. */
-  function change(next: Partial<HouseholdSettings>) {
+  function change(next: TimeZoneChange) {
     setSaved(false);
     setError(null);
-    setChanges((current) => ({ ...current, ...next }));
+    setChanges(next);
   }
 
   function save(event: FormEvent) {
@@ -93,36 +97,6 @@ export function HouseholdSettingsForm({
 
   return (
     <form onSubmit={save} className="flex flex-col gap-6">
-      <div className="flex flex-col gap-2">
-        <label htmlFor="household-size" className="font-semibold">
-          Number of people
-        </label>
-        <select
-          id="household-size"
-          value={householdSize ?? ""}
-          onChange={(event) =>
-            change({
-              householdSize: event.target.value
-                ? Number(event.target.value)
-                : null,
-            })
-          }
-          disabled={pending}
-          aria-describedby="household-size-help"
-          className={selectClass}
-        >
-          <option value="">Not set</option>
-          {SIZES.map((n) => (
-            <option key={n} value={n}>
-              {n}
-            </option>
-          ))}
-        </select>
-        <p id="household-size-help" className={helpClass}>
-          Only used for starting estimates.
-        </p>
-      </div>
-
       <div className="flex flex-col gap-2">
         <label htmlFor="time-zone" className="font-semibold">
           Time zone
