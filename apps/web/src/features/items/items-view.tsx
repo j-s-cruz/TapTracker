@@ -33,7 +33,8 @@ export function ItemsView({ data }: { data: ItemPredictions }) {
   );
 }
 
-function TimeZoneLink({ note }: { note: TimeZoneNote }) {
+/** Says when the predictions use UTC, with a link to the setting. */
+export function TimeZoneLink({ note }: { note: TimeZoneNote }) {
   if (note === null) return null;
   return (
     <p className="flex flex-wrap items-center gap-x-1.5">
@@ -54,7 +55,16 @@ function TimeZoneLink({ note }: { note: TimeZoneNote }) {
 
 function ItemRow({ item }: { item: ItemPrediction }) {
   return (
-    <li className="flex flex-col gap-0.5 border-b border-zinc-100 py-3 last:border-0 dark:border-zinc-800">
+    <li className="border-b border-zinc-100 py-3 last:border-0 dark:border-zinc-800">
+      <ItemDetails item={item} />
+    </li>
+  );
+}
+
+/** An item's name, badge and prediction, for the Items and Running low pages. */
+export function ItemDetails({ item }: { item: ItemPrediction }) {
+  return (
+    <div className="flex min-w-0 flex-1 flex-col gap-0.5">
       <div className="flex items-start justify-between gap-3">
         <span className="min-w-0 text-base font-medium break-words">
           {item.name}
@@ -79,6 +89,6 @@ function ItemRow({ item }: { item: ItemPrediction }) {
           {item.runout}
         </span>
       )}
-    </li>
+    </div>
   );
 }

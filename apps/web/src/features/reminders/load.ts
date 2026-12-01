@@ -9,9 +9,42 @@ import {
   loadPredictionHousehold,
   loadPurchaseHistory,
 } from "../items/load-history";
-import type { OpenEntry, RunningLowInput } from "./running-low";
+import type { ItemPredictions } from "../items/predictions";
+import {
+  buildRunningLow,
+  type OpenEntry,
+  type RunningLowInput,
+} from "./running-low";
 
 type Client = SupabaseClient<Database>;
+
+/** `householdId` is the items' household, whose list they can be added to. */
+export type RunningLow = ItemPredictions & { householdId: string };
+
+/** "failed" is kept apart from "ready", so it can't look like nothing is running low. */
+export type RunningLowResult =
+  | { kind: "ready"; data: RunningLow }
+  | { kind: "no-household" }
+  | { kind: "failed" };
+
+/** Items that may run low soon. Never throws: a failed read is logged and gives "failed". */
+export async function loadRunningLow(
+  supabase: Client,
+  now: Date,
+): Promise<RunningLowResult> {
+  try {
+    const data = await loadRunningLowData(supabase);
+    if (!data) return { kind: "no-household" };
+    const { householdId, ...input } = data;
+    return {
+      kind: "ready",
+      data: { householdId, ...buildRunningLow({ ...input, now }) },
+    };
+  } catch (error) {
+    console.error("Couldn't load Running low:", error);
+    return { kind: "failed" };
+  }
+}
 
 export type RunningLowData = Omit<RunningLowInput, "now"> & {
   householdId: string;

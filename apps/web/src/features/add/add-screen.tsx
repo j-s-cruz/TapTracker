@@ -145,7 +145,7 @@ export function AddScreen({ data }: { data: AddScreenData }) {
         show(result.error, "error");
         return;
       }
-      show(`${name} hidden from Recent and Frequent`, "success", {
+      show(`${name} hidden from Recent, Frequent and Running low`, "success", {
         label: "Undo",
         run: () => {
           setToast(null);
