@@ -68,11 +68,15 @@ export function RunningLowView({ data }: { data: RunningLow }) {
           name,
         });
       } catch {
-        // Offline, or the server failed. It may still have been added.
-        result = {
-          ok: false,
-          error: `Couldn't confirm that ${name} was added. Check your connection and your list.`,
-        };
+        // Offline, or the server failed. It may still have been added. Don't refresh here:
+        // offline, Next.js reloads the whole page instead, which loses this message.
+        if (visit.current === addedDuring) {
+          show(
+            `Couldn't confirm that ${name} was added. Check your connection and your list.`,
+            "error",
+          );
+        }
+        return;
       }
       if (visit.current !== addedDuring) return;
       if (!result.ok) {
