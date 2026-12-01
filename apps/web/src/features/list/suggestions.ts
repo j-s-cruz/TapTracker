@@ -5,7 +5,7 @@ export type ItemRef = { id: string; name: string };
 export type Suggestion = ItemRef & { onList: boolean };
 
 /** Same comparison the database uses for item names: case-insensitive, trimmed. */
-function normalize(text: string): string {
+export function normalizeName(text: string): string {
   return text.trim().toLowerCase();
 }
 
@@ -22,12 +22,12 @@ export function suggestItems(
   limit = 5,
   popularity: ReadonlyMap<string, number> = new Map(),
 ): Suggestion[] {
-  const q = normalize(query);
+  const q = normalizeName(query);
   if (!q) return [];
 
   const ranked: { item: ItemRef; rank: number }[] = [];
   for (const item of items) {
-    const name = normalize(item.name);
+    const name = normalizeName(item.name);
     let rank: number;
     if (name.startsWith(q)) rank = 0;
     else if (name.split(/\s+/).some((word) => word.startsWith(q))) rank = 1;
@@ -52,6 +52,6 @@ export function findExactItem<T extends ItemRef>(
   name: string,
   items: T[],
 ): T | undefined {
-  const target = normalize(name);
-  return items.find((item) => normalize(item.name) === target);
+  const target = normalizeName(name);
+  return items.find((item) => normalizeName(item.name) === target);
 }

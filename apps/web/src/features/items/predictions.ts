@@ -36,15 +36,20 @@ export type ItemPredictions = {
   items: ItemPrediction[];
 };
 
-/** Predict every item: earliest run-out date first, then items without a date by name. */
+/**
+ * Predict every item, or only those `include` accepts: earliest run-out date first, then items
+ * without a date by name. `include` gets today as "YYYY-MM-DD", in the same time zone.
+ */
 export function buildItemPredictions({
   items,
   savedTimeZone,
   now,
+  include = () => true,
 }: {
   items: ItemPurchases[];
   savedTimeZone: string | null;
   now: Date;
+  include?: (status: PredictionStatus, today: string) => boolean;
 }): ItemPredictions {
   const { timeZone, note } = resolveTimeZone(savedTimeZone);
   const today = formatDay(dayCounter(timeZone)(now));
@@ -58,6 +63,7 @@ export function buildItemPredictions({
       });
       return { itemId, name, status, runoutDay: runoutOf(status)?.day ?? null };
     })
+    .filter(({ status }) => include(status, today))
     .sort(
       (a, b) =>
         compareDays(a.runoutDay, b.runoutDay) ||
