@@ -32,7 +32,8 @@ async function List() {
         </div>
         <AccountMenu email={user.email} />
       </header>
-      {data ? <ListView data={data} /> : <NoHousehold />}
+      {/* The key resets kept state (errors, open edits) when a different user signs in. */}
+      {data ? <ListView key={user.id} data={data} /> : <NoHousehold />}
     </>
   );
 }

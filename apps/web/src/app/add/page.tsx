@@ -22,9 +22,14 @@ export default function AddPage() {
 }
 
 async function Screen() {
-  const [, data] = await Promise.all([getCurrentUser(), getAddScreenData()]);
+  const [user, data] = await Promise.all([
+    getCurrentUser(),
+    getAddScreenData(),
+  ]);
   if (!data) {
     return <NoHousehold />;
   }
-  return <AddScreen data={data} />;
+  // Next.js keeps a hidden page's state, even if someone else signs in. The key resets it for
+  // a different user and keeps the same user's drafts.
+  return <AddScreen key={user.id} data={data} />;
 }
