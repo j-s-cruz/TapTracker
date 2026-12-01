@@ -2,6 +2,8 @@
 
 Status: accepted · 2026-11-27
 
+> **Corrected by [ADR 0008](0008-in-app-reminders.md) (2026-12-01):** a leaked key can reveal a little. Adding an item can reply "already on your list", so someone with the key can find out whether a particular item is there. The decisions are unchanged, and the original text is kept below.
+
 Replaces three details of earlier ADRs: the "service key for the token API" line in ADR 0003, the name "personal access tokens" in ADR 0003 and ADR 0004, and the shortcut's name "TapTracker Add" in ADR 0001 and ADR 0004.
 
 ## Context
