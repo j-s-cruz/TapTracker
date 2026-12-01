@@ -1,6 +1,8 @@
 # ADR 0007: Predictions are calculated on page load, mainly from check-offs
 
-Status: accepted · 2026-11-30
+Status: accepted · 2026-11-30 · partly replaced by [ADR 0008](0008-in-app-reminders.md) (2026-12-01)
+
+> **Replaced by ADR 0008:** the consequence that M4's `running-low` check needs limited read access for access keys. M4a's reminders use the signed-in user instead, so keys stay add-only. The original text is kept below.
 
 > **Update, 2026-11-30:** M3 ships with no starting estimates. Milk's was skipped, which this ADR allows, because the Items page works without it. It would affect milk only until there are 5 purchase days, its figure hasn't been confirmed, and a national average could be quite wrong for a household. It's on the roadmap under Later, and the rules below still apply if it's added.
 >

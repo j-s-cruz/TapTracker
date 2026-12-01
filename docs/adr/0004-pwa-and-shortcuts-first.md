@@ -1,6 +1,8 @@
 # ADR 0004: The first client is a PWA plus iOS Shortcuts; the native app comes later
 
-Status: accepted · 2026-11-12
+Status: accepted · 2026-11-12 · partly replaced by [ADR 0008](0008-in-app-reminders.md) (2026-12-01)
+
+> **Replaced by ADR 0008:** `GET /api/running-low` and the daily Shortcuts reminder. Reminders are on a page in the app instead, and web push is still the later step. The original text is kept below.
 
 ## Context
 

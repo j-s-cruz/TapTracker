@@ -7,7 +7,7 @@ Each milestone ends with something you can use on your own iPhone. First client:
 | **M1 · The list**    | Sign in on the iPhone, add the app to the Home Screen, add items by typing (autocomplete, free-text one-offs) and check them off in the store. Deployed to Vercel + hosted Supabase, with household RLS.                                                                                                                                            |
 | **M2 · Tap to add**  | Tapping a sticker adds its item to the list silently through Shortcuts, with an "added" notification. Tokens and stickers are managed on a "Connect Shortcuts" page. Siri can add by voice.                                                                                                                                                         |
 | **M3 · Predictions** | An Items page shows how often each item is bought and when it may run out, once there's enough history. Predictions are calculated when the page loads (ADR 0007). Every item learns only from check-offs; M3 has no starting estimates.                                                                                                            |
-| **M4 · Reminders**   | A daily Shortcuts automation notifies you of items running low and offers to add them. Then web push for the installed PWA.                                                                                                                                                                                                                         |
+| **M4 · Reminders**   | A Running low page in the app shows items that may run out soon, and you choose what to add (ADR 0008). Then web push for the installed PWA.                                                                                                                                                                                                        |
 | **Faster adding**    | After M3, building on the Add screen (task 4b): bundles that add several items at once ("Taco night"), barcode scan and product search via Open Food Facts (a JS scanner library, since iPhone Safari has no built-in barcode detection).                                                                                                           |
 | **Later**            | Native Expo app (once the Apple Developer account is worth paying for), household invites, history charts, milk's starting estimate and the number of people it needs (M3 task 7, ADR 0007), text household members when something is added to the list (SMS costs money per message and needs phone-number consent; compare with free push first). |
 
@@ -50,13 +50,12 @@ Each task is its own PR into the `m3` branch. Once all of M3 is done, one final 
 
 ## M4 tasks
 
-**M4a · Shortcuts reminders** (approved 2026-12-01). Each task is its own PR into `main`. The hosted migration goes after task 2 is merged and before tasks 3 and 4 are (`supabase/README.md`).
+**M4a · Reminders in the app** (approved 2026-12-01). Each task is its own PR into `main`. No migrations or hosted changes.
 
 1. Decisions: ADR 0008 and these docs.
-2. Database: reminder keys and `running_low_from_token`. Cross-household tests first.
-3. The running-low rule in `packages/shared`, and `GET /api/running-low`. Tests first.
-4. Connect Shortcuts page: choose the kind of key, and the steps for the "Check TapTracker" and "Restock TapTracker" shortcuts. Try the steps on an iPhone before writing them up.
+2. The running-low rule in `packages/shared`, and loading its data as the signed-in user. Tests first.
+3. The Running low page with one-tap add and Undo, and the link with a count on the list page. Test it with two accounts and no reload.
 
-Then use it for about two weeks, and note which reminders were useful, wrong or too frequent.
+Then use it for about two weeks, and note which suggestions were useful, wrong, too early or too late.
 
 **M4b · Web push** (not approved). It needs its own plan and ADR after the M4a trial.
