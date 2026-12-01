@@ -11,8 +11,8 @@ select tests.seed_two_households();
 select has_table('public', 'access_keys', 'access_keys exists');
 select columns_are('public', 'access_keys',
   array['id', 'user_id', 'household_id', 'name', 'key_hash', 'key_prefix',
-        'created_at', 'last_used_at', 'revoked_at'],
-  'access_keys has the ADR 0005 columns');
+        'created_at', 'last_used_at', 'revoked_at', 'can_read_running_low'],
+  'access_keys has the ADR 0005 columns, and ADR 0008''s can_read_running_low');
 select is_empty(
   $$ select privilege_type from information_schema.role_table_grants
      where table_schema = 'public' and table_name = 'access_keys'

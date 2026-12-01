@@ -36,6 +36,7 @@ export type Database = {
     Tables: {
       access_keys: {
         Row: {
+          can_read_running_low: boolean;
           created_at: string;
           household_id: string;
           id: string;
@@ -48,6 +49,7 @@ export type Database = {
         };
         ComputedFields: never;
         Insert: {
+          can_read_running_low?: boolean;
           created_at?: string;
           household_id: string;
           id?: string;
@@ -59,6 +61,7 @@ export type Database = {
           user_id: string;
         };
         Update: {
+          can_read_running_low?: boolean;
           created_at?: string;
           household_id?: string;
           id?: string;
@@ -502,7 +505,9 @@ export type Database = {
       };
       check_off_list_entry: { Args: { entry_id: string }; Returns: undefined };
       create_access_key: { Args: { key_name: string }; Returns: string };
+      create_reminder_key: { Args: { key_name: string }; Returns: string };
       revoke_access_key: { Args: { key_id: string }; Returns: undefined };
+      running_low_from_token: { Args: { key: string }; Returns: Json };
       uncheck_list_entry: { Args: { entry_id: string }; Returns: undefined };
       update_household_settings: {
         Args: { household: string; people?: number; zone?: string };

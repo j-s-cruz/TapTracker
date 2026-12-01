@@ -63,8 +63,9 @@ select set_eq(
   $$ select p.oid::regprocedure::text from pg_proc p
      where p.pronamespace in ('public'::regnamespace, 'private'::regnamespace)
        and has_function_privilege('anon', p.oid, 'execute') $$,
-  array['add_from_token(text,text)', 'add_tag_from_token(text,text)'],
-  'anon can execute add_from_token and add_tag_from_token, no other function in public or private'
+  array['add_from_token(text,text)', 'add_tag_from_token(text,text)',
+        'running_low_from_token(text)'],
+  'anon can execute the three access key functions, no other function in public or private'
 );
 
 select * from finish();
