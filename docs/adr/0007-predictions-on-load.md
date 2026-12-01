@@ -2,6 +2,10 @@
 
 Status: accepted · 2026-11-30
 
+> **Update, 2026-11-30:** M3 ships with no starting estimates. Milk's was skipped, which this ADR allows, because the Items page works without it. It would affect milk only until there are 5 purchase days, its figure hasn't been confirmed, and a national average could be quite wrong for a household. It's on the roadmap under Later, and the rules below still apply if it's added.
+>
+> The number of people is **hidden on the Household page** until something uses it. The database field, `update_household_settings` and their tests stay. Saving a time zone sends the saved number of people back unchanged, because leaving it out would clear it. The original text is kept below.
+
 Replaces these parts of earlier ADRs:
 
 - **ADR 0002:** the nightly job and stored `predicted_runout_at`, the planned public data sources and seeded lookup table, and the shelf-life cap. Moves its sticker-tap refinement from M3 to later. The moving average and the 4-interval blend stay; the blend applies only when there's a starting estimate.

@@ -6,7 +6,7 @@ Vocabulary: a sticker **tap** adds an item to the list; a **check-off** means it
 
 ## Current stage: M3, predictions
 
-M1 (the list) is live at https://taptracker.vercel.app and tested on the iPhone. M2 is live too and its Siri shortcut is tested on the iPhone, but real stickers haven't been written or tested yet (roadmap, M2 task 6).
+M1 (the list) is live at https://taptracker.vercel.app and tested on the iPhone. M2 is live too and its Siri shortcut is tested on the iPhone, but real stickers haven't been written or tested yet (roadmap, M2 task 6). M3 has no starting estimates: predictions use only check-offs, and the Household page hides the number of people (ADR 0007).
 
 Build in the order of `docs/roadmap.md`.
 
