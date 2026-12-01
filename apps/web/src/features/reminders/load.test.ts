@@ -1,7 +1,7 @@
 import { createClient } from "@supabase/supabase-js";
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import type { Database } from "@/lib/supabase/database.types";
-import { loadRunningLowData } from "./load";
+import { loadRunningLow, loadRunningLowData } from "./load";
 
 // These use the real Supabase client with a small fake API behind it, so they check the
 // requests it really sends. The signed-in user belongs to households A and B, so RLS would
@@ -235,6 +235,58 @@ describe("loadRunningLowData", () => {
         failFrom: 2,
       });
       await expect(loadRunningLowData(supabase)).rejects.toThrow("it broke");
+    },
+  );
+});
+
+describe("loadRunningLow", () => {
+  afterEach(() => vi.restoreAllMocks());
+
+  const now = new Date("2026-12-01T18:00:00Z");
+
+  it("gives the items running low, and their household for adding them", async () => {
+    const { supabase } = fakeClient({
+      ...tables,
+      item_purchase_history: [
+        {
+          ...history("A", 4),
+          recent_purchases: [18, 23, 28].map((d) => `2026-11-${d}T17:00:00Z`),
+        },
+      ],
+    });
+    expect(await loadRunningLow(supabase, now)).toEqual({
+      kind: "ready",
+      data: {
+        householdId: "A",
+        asOf: "Dec 1",
+        timeZoneNote: null,
+        items: [
+          {
+            itemId: id(4),
+            name: "Item 4",
+            habit: "Learning: about every 5 days",
+            runout: "May run out around Dec 3",
+            badge: null,
+          },
+        ],
+      },
+    });
+  });
+
+  it("says when there's no household", async () => {
+    const { supabase } = fakeClient({ ...tables, households: [] });
+    expect(await loadRunningLow(supabase, now)).toEqual({
+      kind: "no-household",
+    });
+  });
+
+  it.each(["households", "item_purchase_history", "items", "list_entries"])(
+    "says it failed, not that nothing is running low, when %s can't be read",
+    async (failing) => {
+      const log = vi.spyOn(console, "error").mockImplementation(() => {});
+      const { supabase } = fakeClient(tables, { failing });
+      expect(await loadRunningLow(supabase, now)).toEqual({ kind: "failed" });
+      expect(log).toHaveBeenCalledOnce();
     },
   );
 });

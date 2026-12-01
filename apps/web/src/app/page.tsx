@@ -5,6 +5,7 @@ import { getCurrentUser } from "@/features/auth/current-user";
 import { ListView } from "@/features/list";
 import { getListPageData } from "@/features/list/queries";
 import { NoHousehold } from "@/features/households/no-household";
+import { RunningLowLink } from "@/features/reminders/running-low-link";
 
 // The grocery list (M1 task 4): the home screen of the installed app.
 export default function Home() {
@@ -32,7 +33,9 @@ async function List() {
         </div>
         <AccountMenu email={user.email} />
       </header>
-      {/* The key resets kept state (errors, open edits) when a different user signs in. */}
+      {/* The keys reset anything kept (errors, open edits, the Running low count) when a
+          different user signs in. */}
+      {data && <RunningLowLink key={`running-low-${user.id}`} />}
       {data ? <ListView key={user.id} data={data} /> : <NoHousehold />}
     </>
   );
