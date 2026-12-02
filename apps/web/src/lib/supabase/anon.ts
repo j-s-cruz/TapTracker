@@ -4,8 +4,9 @@ import type { Database } from "./database.types";
 import { supabaseEnv } from "./env";
 
 /**
- * Supabase client with the publishable key and no session (role `anon`), for the token API.
- * anon can call add_from_token and nothing else (ADR 0005); the access key is the credential.
+ * Supabase client with the publishable key and no session (role `anon`), for the token API and
+ * the reminder job. anon can call only the access key functions (ADR 0005, ADR 0006) and the
+ * reminder job's functions (ADR 0009); the access key or job key is the credential.
  */
 export function createAnonClient() {
   const { url, publishableKey } = supabaseEnv();
