@@ -1,6 +1,8 @@
 # ADR 0005: Shortcuts sign in with an access key, checked by a database function
 
-Status: accepted · 2026-11-27
+Status: accepted · 2026-11-27 · partly replaced by [ADR 0009](0009-web-push-reminders.md) (2026-12-02)
+
+> **Replaced by ADR 0009:** the exact list of functions `anon` may execute, which also includes the three reminder job functions. Access keys still can't use them.
 
 > **Corrected by [ADR 0008](0008-in-app-reminders.md) (2026-12-01):** a leaked key can reveal a little. Adding an item can reply "already on your list", so someone with the key can find out whether a particular item is there. The decisions are unchanged, and the original text is kept below.
 
