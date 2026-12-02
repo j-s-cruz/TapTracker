@@ -88,6 +88,7 @@ create policy <things>_select on public.<things>
 - Check the caller's household inside the function, first.
 - `revoke execute … from public, anon, service_role;` then `grant execute … to authenticated;`.
 - The functions `anon` may call are `add_from_token` and `add_tag_from_token`, for Shortcuts' access keys (ADR 0005, ADR 0006), and `reminder_households`, `claim_reminder` and `finish_reminder`, for the reminder job's key (ADR 0009). `010-structure.sql` fails if any other function is open to `anon`.
+- **Hosted exception (decided 2026-12-02):** the hosted project also has `public.rls_auto_enable()`, from Supabase's dashboard option that turns on RLS for new tables. It isn't in any migration or the local stack, so `010-structure.sql` can't see it. `anon` can execute it there, and it's left as it is for now. Ask before changing it.
 
 ## Tests
 

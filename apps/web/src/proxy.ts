@@ -39,7 +39,7 @@ export const config = {
   matcher: [
     // Everything except Next.js internals, the token API (Shortcuts sends an access key, not
     // a session: ADR 0005) and the files a Home Screen install and the browser fetch without
-    // a session: the manifest, icons and other static images.
-    "/((?!_next/static|_next/image|api/|manifest.webmanifest|icon|apple-icon|.*\\.(?:png|jpg|jpeg|gif|svg|ico|webp)$).*)",
+    // a session: the manifest, the service worker (ADR 0009), icons and other static images.
+    "/((?!_next/static|_next/image|api/|manifest.webmanifest|sw\\.js$|icon|apple-icon|.*\\.(?:png|jpg|jpeg|gif|svg|ico|webp)$).*)",
   ],
 };
