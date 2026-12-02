@@ -73,6 +73,10 @@ export async function verifyCode(
 
 export async function signOut(): Promise<void> {
   const supabase = await createClient();
+  // Turn reminders off for the devices this session turned them on for (ADR 0009). This works
+  // even when the device can't unsubscribe itself. If it fails, sending still checks that the
+  // session exists, and the session ends below.
+  await supabase.rpc("delete_session_push_subscriptions");
   await supabase.auth.signOut();
   redirect("/sign-in");
 }

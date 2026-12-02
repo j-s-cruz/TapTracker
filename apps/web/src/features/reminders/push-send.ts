@@ -1,0 +1,52 @@
+import "server-only";
+import webpush, { WebPushError } from "web-push";
+import { SITE_URL } from "../shortcuts/site";
+import type { Device, Notification } from "./push";
+
+// Sending web push (ADR 0009). The keys come from the environment: the public key is also built
+// into the page for subscribing; the private key never leaves the server.
+
+function vapidKeys(): { publicKey: string; privateKey: string } | null {
+  const publicKey = process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY;
+  const privateKey = process.env.VAPID_PRIVATE_KEY;
+  return publicKey && privateKey ? { publicKey, privateKey } : null;
+}
+
+/** Whether both push keys are set on the server. */
+export function pushConfigured(): boolean {
+  return vapidKeys() !== null;
+}
+
+/**
+ * Send one notification. Returns the push service's status code, or 0 if it couldn't be reached.
+ * Throws only if the push keys aren't set.
+ */
+export async function sendWebPush(
+  device: Device,
+  notification: Notification,
+  ttlSeconds: number,
+): Promise<number> {
+  const keys = vapidKeys();
+  if (!keys) throw new Error("Push keys aren't set");
+  try {
+    const result = await webpush.sendNotification(
+      {
+        endpoint: device.endpoint,
+        keys: { p256dh: device.p256dh, auth: device.auth },
+      },
+      JSON.stringify(notification),
+      {
+        // Apple needs a URL or mailto: here, and refuses localhost. The site's own address names
+        // the sender without any personal details.
+        vapidDetails: { subject: SITE_URL, ...keys },
+        TTL: ttlSeconds,
+        urgency: "normal",
+        topic: "running-low",
+        timeout: 10_000,
+      },
+    );
+    return result.statusCode;
+  } catch (error) {
+    return error instanceof WebPushError ? error.statusCode : 0;
+  }
+}
