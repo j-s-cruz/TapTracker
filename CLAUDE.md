@@ -4,9 +4,9 @@ Smart grocery list: add items by typing or by tapping an NFC sticker, check them
 
 Vocabulary: a sticker **tap** adds an item to the list; a **check-off** means it was bought and is what predictions learn from.
 
-## Current stage: M3, predictions
+## Current stage: M4, reminders
 
-M1 (the list) is live at https://taptracker.vercel.app and tested on the iPhone. M2 is live too and its Siri shortcut is tested on the iPhone, but real stickers haven't been written or tested yet (roadmap, M2 task 6). M3 has no starting estimates: predictions use only check-offs, and the Household page hides the number of people (ADR 0007).
+M1 (the list) is live at https://taptracker.vercel.app and tested on the iPhone. M2 is live too and its Siri shortcut is tested on the iPhone, but real stickers haven't been written or tested yet (roadmap, M2 task 6). M3 (predictions) is live and tested on the iPhone (2026-12-01). It has no starting estimates: predictions use only check-offs, and the Household page hides the number of people (ADR 0007). For M4, follow the roadmap's M4 tasks and ADR 0008.
 
 Build in the order of `docs/roadmap.md`.
 
@@ -16,7 +16,6 @@ Build in the order of `docs/roadmap.md`.
 ## How we work
 
 - Work on a short-lived branch per task (e.g. `m1-nfc-read`); merging it yourself is fine. Don't commit straight to `main`.
-- **M3 only:** start each task branch from `m3` and open its PR into `m3`. Agents merge a PR only when the user says so. One final PR then merges `m3` into `main`, which deploys the site, so the hosted migrations go first, with the user's OK (`supabase/README.md`).
 - Plan before multi-file changes and wait for approval of the plan.
 - Tests first for logic (`packages/shared`) and for every table's RLS. Never edit a test to make it pass.
 - Never read, create or modify `.env` files with real values. `.env.example` holds variable names only.

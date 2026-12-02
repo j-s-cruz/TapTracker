@@ -36,9 +36,9 @@ Access keys are what earlier docs call personal access tokens (ADR 0005).
 5. The per-sticker NFC automation steps, and the `/t/<tagId>` page for background tag reading (ADR 0001). The automation sends the sticker URL through the same shortcut (ADR 0006). ✓
 6. Write the first stickers with `https://taptracker.vercel.app/t/<tagId>`.
 
-## M3 tasks
+## M3 tasks (done 2026-12-01: live, tested on the iPhone)
 
-Each task is its own PR into the `m3` branch. Once all of M3 is done, one final PR merges `m3` into `main`. The hosted migrations go first (`supabase/README.md`).
+Each task was its own PR into the `m3` branch. The hosted migrations were applied first, then PR 11 merged `m3` into `main`.
 
 1. Research on Canadian data for starting estimates (`docs/research/canadian-grocery-data.md`). ✓
 2. Decisions: ADR 0007 and these docs. ✓

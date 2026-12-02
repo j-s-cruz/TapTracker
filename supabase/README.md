@@ -29,11 +29,7 @@ Needs Docker Desktop, running. The Supabase CLI is a pinned dev dependency (`npx
 
 - Project `taptracker` on the Supabase Free plan (M1 task 2). Linked with `npx supabase login`, then `npx supabase link --project-ref <ref>` (the ref is in the dashboard URL; not secret).
 - **Push with `--remote`:** `npx supabase db push --remote`. Without it, CLI 3.x targets the local stack and reports success while the hosted database stays empty. Check with `npx supabase migration list --remote`: every row needs both a local and a remote version.
-- Push only migrations merged to `main`, except for M3 (next point). `seed.sql` is never pushed (`db push` skips seeds), so `dev@example.com` exists only locally.
-- **M3 exception:** merging `m3` into `main` deploys pages that need M3's database changes. Just before that merge, push M3's migrations from an up-to-date `m3` that includes everything on `main`:
-  1. Check that each migration has been reviewed and merged into `m3`, only adds things, and works with the current live site. `npm run db:test` must pass.
-  2. Ask the user for an OK at that point. Approving a PR or plan doesn't count.
-  3. Run `npx supabase db push --remote`, then check with `npx supabase migration list --remote`. Don't merge into `main` until every row has both a local and a remote version.
+- Push only migrations merged to `main`. `seed.sql` is never pushed (`db push` skips seeds), so `dev@example.com` exists only locally.
 - Sign-in emails: paste `supabase/templates/sign-in-code.html` into **Authentication → Emails** for both Confirm signup and Magic Link (subject "Your TapTracker code"), and keep Email OTP length at 6 (ADR 0004).
 - The built-in email sender only delivers to members of the Supabase team and allows a few emails an hour. Fine for one person; other household members need a custom SMTP provider first.
 - Its URL and publishable key live in Vercel's environment settings and your password manager, never in the repo. The secret key is not used yet.
