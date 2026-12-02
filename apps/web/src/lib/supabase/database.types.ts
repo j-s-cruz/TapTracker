@@ -242,6 +242,93 @@ export type Database = {
           },
         ];
       };
+      push_subscriptions: {
+        Row: {
+          auth: string;
+          created_at: string;
+          endpoint: string;
+          household_id: string;
+          id: string;
+          last_test_at: string | null;
+          p256dh: string;
+          session_id: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          auth: string;
+          created_at?: string;
+          endpoint: string;
+          household_id: string;
+          id?: string;
+          last_test_at?: string | null;
+          p256dh: string;
+          session_id: string;
+          user_id: string;
+        };
+        Update: {
+          auth?: string;
+          created_at?: string;
+          endpoint?: string;
+          household_id?: string;
+          id?: string;
+          last_test_at?: string | null;
+          p256dh?: string;
+          session_id?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "push_subscriptions_household_id_fkey";
+            columns: ["household_id"];
+            isOneToOne: false;
+            referencedRelation: "households";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      reminder_runs: {
+        Row: {
+          claimed_at: string;
+          failed: number | null;
+          finished_at: string | null;
+          household_id: string;
+          id: string;
+          local_day: string;
+          outcome: string | null;
+          sent: number | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          claimed_at?: string;
+          failed?: number | null;
+          finished_at?: string | null;
+          household_id: string;
+          id?: string;
+          local_day: string;
+          outcome?: string | null;
+          sent?: number | null;
+        };
+        Update: {
+          claimed_at?: string;
+          failed?: number | null;
+          finished_at?: string | null;
+          household_id?: string;
+          id?: string;
+          local_day?: string;
+          outcome?: string | null;
+          sent?: number | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "reminder_runs_household_id_fkey";
+            columns: ["household_id"];
+            isOneToOne: false;
+            referencedRelation: "households";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       restock_events: {
         Row: {
           bought_at: string;
@@ -501,8 +588,44 @@ export type Database = {
         Returns: string;
       };
       check_off_list_entry: { Args: { entry_id: string }; Returns: undefined };
+      claim_push_test: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          auth: string;
+          endpoint: string;
+          p256dh: string;
+        }[];
+      };
+      claim_reminder: {
+        Args: { day: string; household: string; key: string };
+        Returns: Json;
+      };
       create_access_key: { Args: { key_name: string }; Returns: string };
+      delete_push_subscription: {
+        Args: { endpoint: string };
+        Returns: undefined;
+      };
+      delete_session_push_subscriptions: {
+        Args: Record<PropertyKey, never>;
+        Returns: undefined;
+      };
+      finish_reminder: {
+        Args: {
+          failed: number;
+          gone: string[];
+          key: string;
+          outcome: string;
+          run: string;
+          sent: number;
+        };
+        Returns: undefined;
+      };
+      reminder_households: { Args: { key: string }; Returns: Json };
       revoke_access_key: { Args: { key_id: string }; Returns: undefined };
+      save_push_subscription: {
+        Args: { auth: string; endpoint: string; p256dh: string };
+        Returns: string;
+      };
       uncheck_list_entry: { Args: { entry_id: string }; Returns: undefined };
       update_household_settings: {
         Args: { household: string; people?: number; zone?: string };

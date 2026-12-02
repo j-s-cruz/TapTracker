@@ -32,7 +32,8 @@ Needs Docker Desktop, running. The Supabase CLI is a pinned dev dependency (`npx
 - Push only migrations merged to `main`. `seed.sql` is never pushed (`db push` skips seeds), so `dev@example.com` exists only locally.
 - Sign-in emails: paste `supabase/templates/sign-in-code.html` into **Authentication → Emails** for both Confirm signup and Magic Link (subject "Your TapTracker code"), and keep Email OTP length at 6 (ADR 0004).
 - The built-in email sender only delivers to members of the Supabase team and allows a few emails an hour. Fine for one person; other household members need a custom SMTP provider first.
-- Its URL and publishable key live in Vercel's environment settings and your password manager, never in the repo. The secret key is not used yet.
+- Its URL and publishable key live in Vercel's environment settings and your password manager, never in the repo. The secret key is not used.
+- **Reminder job key (ADR 0009):** the job's key lives in Vercel and your password manager. The database keeps only its SHA-256 hash, as the Vault secret `reminder_job_key_hash`, which you add in the dashboard's SQL editor, never in a migration. Without it, the job's functions refuse every key. To replace the key, update both.
 
 ## Table template (household data)
 
@@ -86,7 +87,7 @@ create policy <things>_select on public.<things>
 - Helpers go in `private`. Functions the app calls go in `public`, with `security definer`, `set search_path = ''` and schema-qualified names.
 - Check the caller's household inside the function, first.
 - `revoke execute … from public, anon, service_role;` then `grant execute … to authenticated;`.
-- The functions `anon` may call are `add_from_token` and `add_tag_from_token`, for Shortcuts' access keys (ADR 0005, ADR 0006). `010-structure.sql` fails if any other function is open to `anon`.
+- The functions `anon` may call are `add_from_token` and `add_tag_from_token`, for Shortcuts' access keys (ADR 0005, ADR 0006), and `reminder_households`, `claim_reminder` and `finish_reminder`, for the reminder job's key (ADR 0009). `010-structure.sql` fails if any other function is open to `anon`.
 
 ## Tests
 
