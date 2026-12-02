@@ -1,6 +1,8 @@
 # ADR 0006: Sticker automations send the sticker's URL through the one shortcut
 
-Status: accepted · 2026-11-28
+Status: accepted · 2026-11-28 · partly replaced by [ADR 0009](0009-web-push-reminders.md) (2026-12-02)
+
+> **Replaced by ADR 0009:** the exact list of functions `anon` may execute, which also includes the three reminder job functions. The original text is kept below.
 
 Adds to ADR 0001 (how a tap reaches us in stage 1) and ADR 0005 (the `{ tagId }` request). Nothing in them is reversed.
 

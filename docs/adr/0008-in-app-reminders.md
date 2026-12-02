@@ -1,6 +1,8 @@
 # ADR 0008: Reminders are in the app, not in Shortcuts
 
-Status: accepted · 2026-12-01
+Status: accepted · 2026-12-01 · partly replaced by [ADR 0009](0009-web-push-reminders.md) (2026-12-02)
+
+> **Replaced by ADR 0009:** "`anon` may still execute exactly `add_from_token` and `add_tag_from_token`": the three reminder job functions are added, and access keys still can't use them. ADR 0009 is the push ADR this one asks for, and it comes before the two-week trial. Everything else here still applies. The original text is kept below.
 
 Replaces these parts of earlier ADRs:
 
