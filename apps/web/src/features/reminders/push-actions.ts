@@ -3,6 +3,7 @@
 import { refresh } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 import { TEST_NOTIFICATION, parsePushSubscription, sendToAll } from "./push";
+import { describeSendFailure, type SendFailure } from "./push-errors";
 import { pushConfigured, sendWebPush } from "./push-send";
 
 // Turning reminders on and off for this device, and sending a test (ADR 0009). The database
@@ -80,11 +81,15 @@ export async function sendTestReminder(): Promise<
     return { ok: false, error: "Turn reminders on first." };
   }
 
+  let lastFailure: SendFailure | null = null;
   const result = await sendToAll(
     data.map((device) => ({ id: device.endpoint, ...device })),
     TEST_NOTIFICATION,
     // A test is only useful now: drop it if it can't be delivered within a minute.
-    (device, notification) => sendWebPush(device, notification, 60),
+    (device, notification) =>
+      sendWebPush(device, notification, 60, (failure) => {
+        lastFailure = failure;
+      }),
   );
   for (const endpoint of result.goneIds) {
     await supabase.rpc("delete_push_subscription", { endpoint });
@@ -102,5 +107,5 @@ export async function sendTestReminder(): Promise<
         ok: false,
         error: "This device's reminders had expired. Turn them on again.",
       }
-    : { ok: false, error: "Couldn't send the test. Try again in a minute." };
+    : { ok: false, error: describeSendFailure(lastFailure) };
 }
