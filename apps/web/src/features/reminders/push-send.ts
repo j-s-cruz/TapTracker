@@ -1,14 +1,16 @@
 import "server-only";
-import webpush, { WebPushError } from "web-push";
+import webpush from "web-push";
 import { SITE_URL } from "../shortcuts/site";
 import type { Device, Notification } from "./push";
+import { cleanKey, pushErrorDetails, type SendFailure } from "./push-errors";
 
 // Sending web push (ADR 0009). The keys come from the environment: the public key is also built
-// into the page for subscribing; the private key never leaves the server.
+// into the page for subscribing; the private key never leaves the server. Spaces, line breaks
+// and quotes pasted around a key are removed.
 
 function vapidKeys(): { publicKey: string; privateKey: string } | null {
-  const publicKey = process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY;
-  const privateKey = process.env.VAPID_PRIVATE_KEY;
+  const publicKey = cleanKey(process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY);
+  const privateKey = cleanKey(process.env.VAPID_PRIVATE_KEY);
   return publicKey && privateKey ? { publicKey, privateKey } : null;
 }
 
@@ -18,13 +20,15 @@ export function pushConfigured(): boolean {
 }
 
 /**
- * Send one notification. Returns the push service's status code, or 0 if it couldn't be reached.
- * Throws only if the push keys aren't set.
+ * Send one notification. Returns the push service's status code, or 0 if nothing reached it.
+ * A failure is logged with its status and reason only (never a key or push address), and passed
+ * to `onFailure`. Throws only if the push keys aren't set.
  */
 export async function sendWebPush(
   device: Device,
   notification: Notification,
   ttlSeconds: number,
+  onFailure?: (failure: SendFailure) => void,
 ): Promise<number> {
   const keys = vapidKeys();
   if (!keys) throw new Error("Push keys aren't set");
@@ -47,6 +51,9 @@ export async function sendWebPush(
     );
     return result.statusCode;
   } catch (error) {
-    return error instanceof WebPushError ? error.statusCode : 0;
+    const failure = pushErrorDetails(error);
+    console.error("Couldn't send a push:", failure);
+    onFailure?.(failure);
+    return failure.status;
   }
 }

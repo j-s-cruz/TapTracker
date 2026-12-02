@@ -2,6 +2,7 @@ import "server-only";
 import { createClient } from "@/lib/supabase/server";
 import { resolveTimeZone } from "../items/predictions";
 import { describeLastCheck } from "./push";
+import { cleanKey } from "./push-errors";
 
 export type ReminderCardData = {
   /** Both push keys are set on the server. */
@@ -46,9 +47,11 @@ export async function getReminderCardData(): Promise<ReminderCardData | null> {
     throw new Error(`Couldn't load reminders: ${failed?.message}`);
   }
 
-  const publicKey = process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY ?? "";
+  // Cleaned the same way as for sending, so the device subscribes with the key the server signs
+  // with.
+  const publicKey = cleanKey(process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY);
   const configured =
-    publicKey.length > 0 && Boolean(process.env.VAPID_PRIVATE_KEY);
+    publicKey !== null && cleanKey(process.env.VAPID_PRIVATE_KEY) !== null;
   const run = runs.data;
   return {
     configured,
