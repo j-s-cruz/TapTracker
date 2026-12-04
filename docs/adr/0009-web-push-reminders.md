@@ -1,6 +1,8 @@
 # ADR 0009: Reminders also arrive as web push, sent by an hourly job with its own key
 
-Status: accepted · 2026-12-02
+Status: accepted · 2026-12-02 · partly replaced by [ADR 0011](0011-added-item-notifications.md) (2026-12-04)
+
+> **Replaced by ADR 0011:** "The notification never names items or counts" still applies to morning reminders, but notifications that something was added name the item. `anon` may also execute ADR 0011's job-key function. The original text is kept below.
 
 Replaces these parts of earlier ADRs:
 
