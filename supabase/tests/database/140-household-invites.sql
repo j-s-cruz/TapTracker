@@ -110,7 +110,8 @@ select throws_ok(
   'P0002', null, 'household A cannot revoke B''s invite');
 reset role;
 select is(
-  (select count(*)::integer from public.household_invites where revoked_at is not null), 0,
+  (select count(*)::integer from public.household_invites where revoked_at is not null
+   and household_id in (current_setting('tests.a')::uuid, current_setting('tests.b')::uuid)), 0,
   'neither invite was revoked'
 );
 
@@ -173,7 +174,8 @@ select ok(
   'refused joins changed no membership or household'
 );
 select is(
-  (select count(*)::integer from public.household_invites where used_at is not null), 0,
+  (select count(*)::integer from public.household_invites where used_at is not null
+   and household_id in (current_setting('tests.a')::uuid, current_setting('tests.b')::uuid)), 0,
   'refused joins used no invite'
 );
 
