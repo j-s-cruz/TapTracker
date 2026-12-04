@@ -79,6 +79,51 @@ export type Database = {
           },
         ];
       };
+      household_invites: {
+        Row: {
+          code_hash: string;
+          created_at: string;
+          created_by: string | null;
+          expires_at: string;
+          household_id: string;
+          id: string;
+          revoked_at: string | null;
+          used_at: string | null;
+          used_by: string | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          code_hash: string;
+          created_at?: string;
+          created_by?: string | null;
+          expires_at?: string;
+          household_id: string;
+          id?: string;
+          revoked_at?: string | null;
+          used_at?: string | null;
+          used_by?: string | null;
+        };
+        Update: {
+          code_hash?: string;
+          created_at?: string;
+          created_by?: string | null;
+          expires_at?: string;
+          household_id?: string;
+          id?: string;
+          revoked_at?: string | null;
+          used_at?: string | null;
+          used_by?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "household_invites_household_id_fkey";
+            columns: ["household_id"];
+            isOneToOne: false;
+            referencedRelation: "households";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       household_members: {
         Row: {
           created_at: string;
@@ -581,6 +626,7 @@ export type Database = {
       };
     };
     Functions: {
+      accept_household_invite: { Args: { code: string }; Returns: string };
       add_from_token: { Args: { input: string; key: string }; Returns: string };
       add_tag: { Args: { tag: string }; Returns: string };
       add_tag_from_token: {
@@ -601,6 +647,10 @@ export type Database = {
         Returns: Json;
       };
       create_access_key: { Args: { key_name: string }; Returns: string };
+      create_household_invite: {
+        Args: Record<PropertyKey, never>;
+        Returns: string;
+      };
       delete_push_subscription: {
         Args: { endpoint: string };
         Returns: undefined;
@@ -620,8 +670,29 @@ export type Database = {
         };
         Returns: undefined;
       };
+      household_invite_preview: {
+        Args: { code: string };
+        Returns: {
+          household_name: string;
+          invited_by: string;
+          status: string;
+        }[];
+      };
+      household_members_list: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          email: string;
+          is_you: boolean;
+          joined_at: string;
+          role: string;
+          user_id: string;
+        }[];
+      };
+      leave_household: { Args: Record<PropertyKey, never>; Returns: undefined };
       reminder_households: { Args: { key: string }; Returns: Json };
+      remove_household_member: { Args: { person: string }; Returns: undefined };
       revoke_access_key: { Args: { key_id: string }; Returns: undefined };
+      revoke_household_invite: { Args: { invite: string }; Returns: undefined };
       save_push_subscription: {
         Args: { auth: string; endpoint: string; p256dh: string };
         Returns: string;
