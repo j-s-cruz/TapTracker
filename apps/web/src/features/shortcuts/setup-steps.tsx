@@ -124,6 +124,20 @@ export function SetupSteps() {
           Shortcuts app or a Home Screen icon.
         </p>
       </div>
+      <div className="rounded-2xl border border-zinc-200 p-4 text-sm leading-relaxed dark:border-zinc-800">
+        <p className="font-semibold">Optional: text someone right away</p>
+        <p className="mt-1 text-zinc-700 dark:text-zinc-300">
+          TapTracker tells the rest of your household about a minute after an
+          add. For an instant iMessage from Siri and sticker taps, add{" "}
+          <b>Send Message</b> after Show Notification, with the message set to
+          the <b>Dictionary Value</b> and the person as recipient. Use the
+          Dictionary Value (plain text): if the message is a Shortcut Result,
+          iOS opens a draft instead of sending it. It also texts “… is already
+          on your list”; to skip that, put Send Message inside{" "}
+          <b>If Dictionary Value begins with Added</b>. If they get this text,
+          they can turn off “Also tell me when items are added” on Running low.
+        </p>
+      </div>
     </section>
   );
 }

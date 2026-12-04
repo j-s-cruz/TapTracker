@@ -30,11 +30,11 @@ Access keys are what earlier docs call personal access tokens (ADR 0005).
 2. `POST /api/list` with `{ input }`, key-authenticated, replying "already on your list" for duplicates (ADR 0001). ✓
 3. "Connect Shortcuts" page: create/revoke keys, step-by-step setup of the "Add to TapTracker" shortcut for Siri. ✓
 
-**M2b · Stickers** (tasks 4–5 live 2026-11-30; real stickers not written or tested on the iPhone yet)
+**M2b · Stickers** (done 2026-12-04: live, a real sticker tested on the iPhone)
 
 4. `tags` + `tag_taps` tables with RLS and tests; `{ tagId }` on `POST /api/list`; link stickers to items on the Connect Shortcuts page. ✓
 5. The per-sticker NFC automation steps, and the `/t/<tagId>` page for background tag reading (ADR 0001). The automation sends the sticker URL through the same shortcut (ADR 0006). ✓
-6. Write the first stickers with `https://taptracker.vercel.app/t/<tagId>`.
+6. Write the first stickers with `https://taptracker.vercel.app/t/<tagId>`. ✓ Tested 2026-12-04: the sticker automation adds the item. Writing the URL on the sticker is optional, since the automation recognises the sticker itself; it only adds the web-page fallback for phones without the automation.
 
 ## M3 tasks (done 2026-12-01: live, tested on the iPhone)
 
