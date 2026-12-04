@@ -46,7 +46,8 @@ docs/                      roadmap.md, adr/, research/
 
 - NFC stickers, what a tap does, tag URLs: ADR 0001
 - predictions, check-offs, starting estimates, household settings: ADR 0007, then ADR 0002 for the parts that still apply; research in `docs/research/canadian-grocery-data.md`
-- households, members, tables, RLS: ADR 0003
+- households, members, tables, RLS: ADR 0003; invites, members and sign-in emails: ADR 0010
+- reminders and notifications: ADR 0008, ADR 0009, ADR 0011
 - PWA, Shortcuts, token API, reminders, hosting: ADR 0004
 - access keys, the token API, sticker taps: ADR 0005, ADR 0006
 

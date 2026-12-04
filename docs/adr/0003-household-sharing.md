@@ -1,10 +1,12 @@
 # ADR 0003: Data belongs to a household, enforced by row-level security
 
-Status: accepted · 2026-11-12 · partly replaced by [ADR 0007](0007-predictions-on-load.md) (2026-11-30) and [ADR 0009](0009-web-push-reminders.md) (2026-12-02)
+Status: accepted · 2026-11-12 · partly replaced by [ADR 0007](0007-predictions-on-load.md) (2026-11-30), [ADR 0009](0009-web-push-reminders.md) (2026-12-02) and [ADR 0010](0010-household-invites.md) (2026-12-04)
 
 > **Replaced by ADR 0007:** there's no `predictions` table, and no prediction job that uses the service key. ADR 0007 also adds household settings, changed only through a database function, so members still can't edit `households` directly.
 >
-> **Replaced by ADR 0009:** reminders don't use the service key either. The reminder job uses its own narrow job key, so the service key isn't used at all. The original text is kept below.
+> **Replaced by ADR 0009:** reminders don't use the service key either. The reminder job uses its own narrow job key, so the service key isn't used at all.
+>
+> **Replaced by ADR 0010:** "inviting others is a later feature." People now join a household through a one-time invite link. The original text is kept below.
 
 ## Context
 
