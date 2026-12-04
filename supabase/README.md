@@ -91,6 +91,15 @@ create policy <things>_select on public.<things>
 - The functions `anon` may call are `add_from_token` and `add_tag_from_token`, for Shortcuts' access keys (ADR 0005, ADR 0006), and `reminder_households`, `claim_reminder` and `finish_reminder`, for the reminder job's key (ADR 0009). `010-structure.sql` fails if any other function is open to `anon`.
 - **Hosted exception (decided 2026-12-02):** the hosted project also has `public.rls_auto_enable()`, from Supabase's dashboard option that turns on RLS for new tables. It isn't in any migration or the local stack, so `010-structure.sql` can't see it. `anon` can execute it there, and it's left as it is for now. Ask before changing it.
 
+## Households, invites and members (ADR 0010)
+
+- **Only functions change who's in a household.** `household_members` stays read-only; the sign-up trigger, `accept_household_invite`, `remove_household_member` and `leave_household` write it.
+- `household_invites` stores each code's SHA-256 hash only. `create_household_invite()` returns the code once; any member can `revoke_household_invite(id)` an unused one. Invites last 7 days, a household can have 10 open at once, and ones that ended over 30 days ago are forgotten when a new one is made.
+- `household_invite_preview(code)` is what the join page shows before anyone taps Join: the household's name, the inviter's email and whether the caller can join (`ok`, `member`, `used`, `revoked`, `expired`, `shared`, `not_empty`).
+- `accept_household_invite(code)` joins as a member and deletes the caller's own household, only if they're its only member and it has no items or list entries (otherwise `55000`, and nothing changes).
+- `household_members_list()` returns emails from `auth.users`, for the caller's own household only.
+- Whoever joins, leaves or is removed takes their own access keys and reminder devices with them (`private.move_personal_settings`), so these never keep pointing at a household they left. Leaving or being removed gives them a new empty household (`private.create_household_for`), as at sign-up.
+
 ## Tests
 
 - pgTAP files in `supabase/tests/database/`, named `NNN-<topic>.sql`, run in alphabetical order, each wrapped in `begin; … rollback;`.
