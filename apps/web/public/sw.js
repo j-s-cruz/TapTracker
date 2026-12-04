@@ -1,5 +1,5 @@
-// TapTracker's service worker (ADR 0009). It only shows reminder notifications and opens the page
-// they're about. It caches nothing and handles no requests, so the app never works offline from
+// TapTracker's service worker (ADR 0009, ADR 0011). It only shows reminder and "added to your list"
+// notifications and opens the page they're about. It caches nothing and handles no requests, so the app never works offline from
 // old copies and can't show one person's pages to another.
 
 const FALLBACK = {
@@ -7,6 +7,9 @@ const FALLBACK = {
   body: "Some items may be running low. Tap to check.",
   url: "/running-low",
 };
+
+/** Each kind replaces only its own kind on screen: an "added" never hides a reminder. */
+const TAGS = ["taptracker-reminder", "taptracker-added"];
 
 /** Only paths on this site, never another site. */
 function samePath(value) {
@@ -31,7 +34,7 @@ self.addEventListener("push", (event) => {
     self.registration.showNotification(title, {
       body,
       icon: "/icon-192.png",
-      tag: "taptracker-reminder",
+      tag: TAGS.includes(data.tag) ? data.tag : TAGS[0],
       data: { url: samePath(data.url) },
     }),
   );

@@ -23,12 +23,16 @@ export function pushConfigured(): boolean {
  * Send one notification. Returns the push service's status code, or 0 if nothing reached it.
  * A failure is logged with its status and reason only (never a key or push address), and passed
  * to `onFailure`. Throws only if the push keys aren't set.
+ *
+ * `topic`: a waiting notification with the same topic is replaced by a newer one, as reminders
+ * are. Null keeps every one, as "added" notifications need (each names different items).
  */
 export async function sendWebPush(
   device: Device,
   notification: Notification,
   ttlSeconds: number,
   onFailure?: (failure: SendFailure) => void,
+  topic: string | null = "running-low",
 ): Promise<number> {
   const keys = vapidKeys();
   if (!keys) throw new Error("Push keys aren't set");
@@ -45,7 +49,7 @@ export async function sendWebPush(
         vapidDetails: { subject: SITE_URL, ...keys },
         TTL: ttlSeconds,
         urgency: "normal",
-        topic: "running-low",
+        ...(topic ? { topic } : {}),
         timeout: 10_000,
       },
     );

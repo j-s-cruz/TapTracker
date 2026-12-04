@@ -4,19 +4,27 @@
 
 import { dayCounter, formatDay } from "@taptracker/shared";
 
-export type Notification = { title: string; body: string; url: string };
+export type Notification = {
+  title: string;
+  body: string;
+  url: string;
+  /** Notifications with the same tag replace each other on screen (see public/sw.js). */
+  tag?: string;
+};
 
 /** Never names items or counts: anyone who sees the phone sees this. */
 export const REMINDER_NOTIFICATION: Notification = {
   title: "TapTracker",
   body: "Some items may be running low. Tap to check.",
   url: "/running-low",
+  tag: "taptracker-reminder",
 };
 
 export const TEST_NOTIFICATION: Notification = {
   title: "TapTracker",
   body: "Test notification: reminders work on this device.",
   url: "/running-low",
+  tag: "taptracker-reminder",
 };
 
 /** A base64url string, such as a public push key, as bytes. Works in browsers and Node. */
@@ -206,4 +214,16 @@ export function describeLastCheck(
     default:
       return `Checking ${when}…`;
   }
+}
+
+/**
+ * Whether "Also tell me when items are added" is on for this device (ADR 0011): on by default,
+ * off if its subscription is one the person turned it off for. A device with no subscription of
+ * theirs gets nothing.
+ */
+export function addedOnHere(
+  subscriptionId: string | null,
+  addedOffIds: string[],
+): boolean {
+  return subscriptionId !== null && !addedOffIds.includes(subscriptionId);
 }

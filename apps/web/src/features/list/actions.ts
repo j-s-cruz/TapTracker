@@ -1,6 +1,7 @@
 "use server";
 
 import { refresh } from "next/cache";
+import { notifyAddedSoon } from "@/features/reminders/added-send";
 import { createClient } from "@/lib/supabase/server";
 import {
   isUuid,
@@ -77,6 +78,7 @@ export async function addToList(input: AddInput): Promise<AddResult> {
       .single();
     if (error) return FAILED;
     refresh();
+    notifyAddedSoon();
     return { ok: true, entryId: data.id };
   }
 
@@ -108,6 +110,8 @@ export async function addToList(input: AddInput): Promise<AddResult> {
     .not("hidden_at", "is", null);
 
   refresh();
+  // Tell the other members, about a minute from now (ADR 0011).
+  notifyAddedSoon();
   return { ok: true, entryId: data.id };
 }
 

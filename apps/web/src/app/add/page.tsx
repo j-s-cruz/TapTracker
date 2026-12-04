@@ -5,6 +5,9 @@ import { getCurrentUser } from "@/features/auth/current-user";
 import { NoHousehold } from "@/features/households/no-household";
 import { getAddScreenData } from "@/features/add/queries";
 
+/** Room for the "added" notification its add sends about a minute later (ADR 0011). */
+export const maxDuration = 90;
+
 export const metadata: Metadata = { title: "Add items · TapTracker" };
 
 // The Add screen (M1 task 4b): opened by the ➕ button on the list.

@@ -12,6 +12,8 @@ export type ReminderCardData = {
   timeZoneSet: boolean;
   /** The signed-in person's own saved subscriptions (never anyone else's). */
   mySubscriptionIds: string[];
+  /** Those of them with "Also tell me when items are added" turned off (ADR 0011). */
+  addedOffIds: string[];
   /** The household's latest reminder check in words, or null. */
   lastCheck: string | null;
 };
@@ -33,7 +35,7 @@ export async function getReminderCardData(): Promise<ReminderCardData | null> {
 
   const [subscriptions, runs] = await Promise.all([
     // RLS returns only the caller's own subscriptions.
-    supabase.from("push_subscriptions").select("id"),
+    supabase.from("push_subscriptions").select("id, notify_added"),
     supabase
       .from("reminder_runs")
       .select("claimed_at, outcome, sent")
@@ -58,6 +60,9 @@ export async function getReminderCardData(): Promise<ReminderCardData | null> {
     publicKey: configured ? publicKey : null,
     timeZoneSet: household.time_zone !== null,
     mySubscriptionIds: subscriptions.data.map((s) => s.id),
+    addedOffIds: subscriptions.data
+      .filter((s) => !s.notify_added)
+      .map((s) => s.id),
     lastCheck: describeLastCheck(
       run && {
         claimedAt: run.claimed_at,

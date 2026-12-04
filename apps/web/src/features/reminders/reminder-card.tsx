@@ -9,6 +9,7 @@ import {
   useTransition,
 } from "react";
 import {
+  addedOnHere,
   base64UrlToBytes,
   deviceOwnership,
   reminderCardState,
@@ -19,6 +20,7 @@ import {
   removeReminderDevice,
   saveReminderDevice,
   sendTestReminder,
+  setAddedNotifications,
 } from "./push-actions";
 import type { ReminderCardData } from "./push-queries";
 
@@ -30,6 +32,8 @@ type Device = {
   standalone: boolean;
   permission: NotificationPermission;
   onHere: boolean;
+  /** This person's subscription for this device, when reminders are on here. */
+  subscriptionId: string | null;
 };
 
 function readOwner(): StoredOwner | null {
@@ -74,6 +78,8 @@ export function ReminderCard({
     tone: "info" | "error";
   } | null>(null);
   const [pending, startTransition] = useTransition();
+  // "Added" switched here but not yet saved; null shows the saved setting from `data`.
+  const [addedChange, setAddedChange] = useState<boolean | null>(null);
   const registration = useRef<ServiceWorkerRegistration | null>(null);
 
   // Next.js hides this page when you leave it, keeping its state (Cache Components). Forget any
@@ -83,6 +89,7 @@ export function ReminderCard({
     () => () => {
       visit.current += 1;
       setMessage(null);
+      setAddedChange(null);
     },
     [],
   );
@@ -104,6 +111,7 @@ export function ReminderCard({
             standalone: isStandalone(),
             permission: "default",
             onHere: false,
+            subscriptionId: null,
           });
         }
         return;
@@ -135,6 +143,8 @@ export function ReminderCard({
           standalone: isStandalone(),
           permission: Notification.permission,
           onHere: ownership === "mine",
+          subscriptionId:
+            ownership === "mine" ? (owner?.subscriptionId ?? null) : null,
         });
       }
     }
@@ -145,6 +155,7 @@ export function ReminderCard({
           standalone: isStandalone(),
           permission: "default",
           onHere: false,
+          subscriptionId: null,
         });
       }
     });
@@ -215,7 +226,15 @@ export function ReminderCard({
         JSON.stringify({ userId, subscriptionId: result.subscriptionId }),
       );
       if (visit.current !== during) return;
-      setDevice((d) => d && { ...d, permission: "granted", onHere: true });
+      setDevice(
+        (d) =>
+          d && {
+            ...d,
+            permission: "granted",
+            onHere: true,
+            subscriptionId: result.subscriptionId,
+          },
+      );
       setMessage({
         text: "Reminders are on. Send a test to check they arrive.",
         tone: "info",
@@ -252,8 +271,34 @@ export function ReminderCard({
       await subscription?.unsubscribe().catch(() => false);
       localStorage.removeItem(OWNER_KEY);
       if (visit.current !== during) return;
-      setDevice((d) => d && { ...d, onHere: false });
+      setDevice((d) => d && { ...d, onHere: false, subscriptionId: null });
       setMessage({ text: "Reminders are off for this device.", tone: "info" });
+    });
+  }
+
+  const addedOn =
+    addedChange ?? addedOnHere(device.subscriptionId, data.addedOffIds);
+
+  function changeAdded(enabled: boolean) {
+    const subscriptionId = device?.subscriptionId;
+    if (!subscriptionId) return;
+    setMessage(null);
+    setAddedChange(enabled);
+    const during = visit.current;
+    startTransition(async () => {
+      let result: Awaited<ReturnType<typeof setAddedNotifications>>;
+      try {
+        result = await setAddedNotifications({ subscriptionId, enabled });
+      } catch {
+        result = {
+          ok: false,
+          error: "Couldn't save that. Check your connection.",
+        };
+      }
+      if (visit.current !== during) return;
+      // Saved: the refreshed `data` shows it now. Not saved: show the saved setting again.
+      setAddedChange(null);
+      if (!result.ok) setMessage({ text: result.error, tone: "error" });
     });
   }
 
@@ -318,6 +363,24 @@ export function ReminderCard({
             Turn off
           </button>
         </div>
+      )}
+      {state === "on" && device.subscriptionId && (
+        <label className="flex min-h-11 items-center gap-3 text-sm">
+          <input
+            type="checkbox"
+            checked={addedOn}
+            disabled={pending}
+            onChange={(event) => changeAdded(event.target.checked)}
+            className="size-5 accent-brand"
+          />
+          <span>
+            Also tell me when items are added
+            <span className="block text-zinc-600 dark:text-zinc-400">
+              When someone else in your household adds to the list. Item names
+              show on the Lock Screen.
+            </span>
+          </span>
+        </label>
       )}
 
       {message && (

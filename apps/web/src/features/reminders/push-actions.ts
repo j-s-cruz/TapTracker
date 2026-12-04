@@ -1,6 +1,7 @@
 "use server";
 
 import { refresh } from "next/cache";
+import { isUuid } from "@/features/list/input";
 import { createClient } from "@/lib/supabase/server";
 import { TEST_NOTIFICATION, parsePushSubscription, sendToAll } from "./push";
 import { describeSendFailure, type SendFailure } from "./push-errors";
@@ -108,4 +109,33 @@ export async function sendTestReminder(): Promise<
         error: "This device's reminders had expired. Turn them on again.",
       }
     : { ok: false, error: describeSendFailure(lastFailure) };
+}
+
+/**
+ * "Also tell me when items are added" (ADR 0011), for one of the person's own devices: the one
+ * this browser recorded turning reminders on with.
+ */
+export async function setAddedNotifications(input: {
+  subscriptionId: string;
+  enabled: boolean;
+}): Promise<{ ok: true } | Failure> {
+  if (!isUuid(input.subscriptionId) || typeof input.enabled !== "boolean") {
+    return FAILED;
+  }
+  const supabase = await signedInClient();
+  if (!supabase) return SIGNED_OUT;
+
+  const { error } = await supabase.rpc("set_push_notify_added", {
+    subscription: input.subscriptionId,
+    enabled: input.enabled,
+  });
+  if (error?.code === "P0002") {
+    return {
+      ok: false,
+      error: "This device's reminders were turned off. Reload the page.",
+    };
+  }
+  if (error) return FAILED;
+  refresh();
+  return { ok: true };
 }

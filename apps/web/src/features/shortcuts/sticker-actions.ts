@@ -4,6 +4,7 @@ import { refresh } from "next/cache";
 import { generateTagId, isTagId } from "@taptracker/shared";
 import { getMyHouseholds } from "@/features/households";
 import { isUuid } from "@/features/list/input";
+import { notifyAddedSoon } from "@/features/reminders/added-send";
 import { createClient } from "@/lib/supabase/server";
 
 // Sticker changes (ADR 0001, ADR 0006). Members write `tags` directly; RLS keeps every change
@@ -103,5 +104,7 @@ export async function tapSticker(input: {
     };
   }
   if (error) return FAILED;
+  // Tell the other members, about a minute from now (ADR 0011).
+  notifyAddedSoon();
   return { ok: true, message: data };
 }
