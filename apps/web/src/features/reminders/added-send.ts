@@ -46,7 +46,11 @@ export function notifyAddedSoon(): void {
     await new Promise((resolve) => setTimeout(resolve, WAIT_MS));
     try {
       const summary = await sendAddedNotifications();
-      if (summary && summary.devices > 0) {
+      if (summary === null) {
+        console.warn(
+          "Added notifications aren't set up: the job key or push keys are missing.",
+        );
+      } else if (summary.devices > 0) {
         console.log("Added notifications:", summary);
       }
     } catch (error) {
