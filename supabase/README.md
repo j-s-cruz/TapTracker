@@ -88,7 +88,7 @@ create policy <things>_select on public.<things>
 - Helpers go in `private`. Functions the app calls go in `public`, with `security definer`, `set search_path = ''` and schema-qualified names.
 - Check the caller's household inside the function, first.
 - `revoke execute … from public, anon, service_role;` then `grant execute … to authenticated;`.
-- The functions `anon` may call are `add_from_token` and `add_tag_from_token`, for Shortcuts' access keys (ADR 0005, ADR 0006), and `reminder_households`, `claim_reminder` and `finish_reminder`, for the reminder job's key (ADR 0009). `010-structure.sql` fails if any other function is open to `anon`.
+- The functions `anon` may call are `add_from_token` and `add_tag_from_token`, for Shortcuts' access keys (ADR 0005, ADR 0006), `reminder_households`, `claim_reminder` and `finish_reminder`, for the reminder job's key (ADR 0009), and `claim_added_notifications`, which uses the same key (ADR 0011). `010-structure.sql` fails if any other function is open to `anon`.
 - **Hosted exception (decided 2026-12-02):** the hosted project also has `public.rls_auto_enable()`, from Supabase's dashboard option that turns on RLS for new tables. It isn't in any migration or the local stack, so `010-structure.sql` can't see it. `anon` can execute it there, and it's left as it is for now. Ask before changing it.
 
 ## Households, invites and members (ADR 0010)
@@ -99,6 +99,12 @@ create policy <things>_select on public.<things>
 - `accept_household_invite(code)` joins as a member and deletes the caller's own household, only if they're its only member and it has no items or list entries (otherwise `55000`, and nothing changes).
 - `household_members_list()` returns emails from `auth.users`, for the caller's own household only.
 - Whoever joins, leaves or is removed takes their own access keys and reminder devices with them (`private.move_personal_settings`), so these never keep pointing at a household they left. Leaving or being removed gives them a new empty household (`private.create_household_for`), as at sign-up.
+
+## "Added to your list" notifications (ADR 0011)
+
+- A trigger on `list_entries` queues every new open entry in `added_notifications`, however it was added. Undoing a check-off is an update, so it's never queued; an entry removed before sending leaves the queue with it.
+- `claim_added_notifications(job_key)` claims entries queued over about 45 seconds ago, once (even if nobody is told), and returns for each device the names to send: other members' usable devices with `notify_added` on, never the device of whoever added the entry. Queue rows over a day old are deleted, unsent.
+- `push_subscriptions.notify_added` is per device, on by default, changed only by its owner through `set_push_notify_added`. A device that moves to another person starts with it on.
 
 ## Tests
 

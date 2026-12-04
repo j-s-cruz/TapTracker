@@ -79,6 +79,49 @@ export type Database = {
           },
         ];
       };
+      added_notifications: {
+        Row: {
+          claimed_at: string | null;
+          created_at: string;
+          created_by: string | null;
+          household_id: string;
+          id: string;
+          list_entry_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          claimed_at?: string | null;
+          created_at?: string;
+          created_by?: string | null;
+          household_id: string;
+          id?: string;
+          list_entry_id: string;
+        };
+        Update: {
+          claimed_at?: string | null;
+          created_at?: string;
+          created_by?: string | null;
+          household_id?: string;
+          id?: string;
+          list_entry_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "added_notifications_household_id_fkey";
+            columns: ["household_id"];
+            isOneToOne: false;
+            referencedRelation: "households";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "added_notifications_list_entry_id_fkey";
+            columns: ["list_entry_id"];
+            isOneToOne: false;
+            referencedRelation: "list_entries";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       household_invites: {
         Row: {
           code_hash: string;
@@ -295,6 +338,7 @@ export type Database = {
           household_id: string;
           id: string;
           last_test_at: string | null;
+          notify_added: boolean;
           p256dh: string;
           session_id: string;
           user_id: string;
@@ -307,6 +351,7 @@ export type Database = {
           household_id: string;
           id?: string;
           last_test_at?: string | null;
+          notify_added?: boolean;
           p256dh: string;
           session_id: string;
           user_id: string;
@@ -318,6 +363,7 @@ export type Database = {
           household_id?: string;
           id?: string;
           last_test_at?: string | null;
+          notify_added?: boolean;
           p256dh?: string;
           session_id?: string;
           user_id?: string;
@@ -634,6 +680,7 @@ export type Database = {
         Returns: string;
       };
       check_off_list_entry: { Args: { entry_id: string }; Returns: undefined };
+      claim_added_notifications: { Args: { key: string }; Returns: Json };
       claim_push_test: {
         Args: Record<PropertyKey, never>;
         Returns: {
@@ -696,6 +743,10 @@ export type Database = {
       save_push_subscription: {
         Args: { auth: string; endpoint: string; p256dh: string };
         Returns: string;
+      };
+      set_push_notify_added: {
+        Args: { enabled: boolean; subscription: string };
+        Returns: undefined;
       };
       uncheck_list_entry: { Args: { entry_id: string }; Returns: undefined };
       update_household_settings: {
