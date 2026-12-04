@@ -1,9 +1,14 @@
+import { notifyAddedSoon } from "@/features/reminders/added-send";
 import { parseListRequest } from "@/features/shortcuts/request";
 import { createAnonClient } from "@/lib/supabase/anon";
 
 // Token API for iOS Shortcuts and Siri (ADR 0005, ADR 0006): add one item, by name or by
 // sticker, to the key's household's list. Every reply is `{ message }`, so the shortcut can
 // show it as its notification.
+
+/** Room for the "added" notification sent about a minute after the reply (ADR 0011). */
+export const maxDuration = 90;
+
 export async function POST(request: Request) {
   const body: unknown = await request.json().catch(() => undefined);
   const parsed = parseListRequest(request.headers.get("authorization"), body);
@@ -58,5 +63,7 @@ export async function POST(request: Request) {
       { status: 500 },
     );
   }
+  // Tell the other members, about a minute from now (ADR 0011).
+  notifyAddedSoon();
   return Response.json({ message: data });
 }

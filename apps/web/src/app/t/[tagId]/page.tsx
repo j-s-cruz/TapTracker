@@ -3,6 +3,9 @@ import type { Metadata } from "next";
 import { getCurrentUser } from "@/features/auth/current-user";
 import { TapResult } from "@/features/shortcuts";
 
+/** Room for the "added" notification its add sends about a minute later (ADR 0011). */
+export const maxDuration = 90;
+
 export const metadata: Metadata = {
   title: "Sticker · TapTracker",
   robots: { index: false, follow: false },

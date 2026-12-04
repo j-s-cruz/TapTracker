@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   REMINDER_NOTIFICATION,
+  addedOnHere,
   TEST_NOTIFICATION,
   base64UrlToBytes,
   classifyPushStatus,
@@ -287,5 +288,17 @@ describe("describeLastCheck", () => {
     expect(check("2026-12-03T02:30:00Z", "nothing")).toBe(
       "Last checked yesterday. There was nothing to send.",
     );
+  });
+});
+
+describe("addedOnHere", () => {
+  it("is on unless this device's subscription turned it off", () => {
+    expect(addedOnHere("sub-1", [])).toBe(true);
+    expect(addedOnHere("sub-1", ["sub-2"])).toBe(true);
+    expect(addedOnHere("sub-1", ["sub-1"])).toBe(false);
+  });
+
+  it("is off when this device has no subscription of this person's", () => {
+    expect(addedOnHere(null, [])).toBe(false);
   });
 });

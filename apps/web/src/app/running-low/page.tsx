@@ -10,6 +10,9 @@ import { ReminderCard } from "@/features/reminders/reminder-card";
 import { RunningLowFailed } from "@/features/reminders/running-low-failed";
 import { RunningLowView } from "@/features/reminders/running-low-view";
 
+/** Room for the "added" notification its add sends about a minute later (ADR 0011). */
+export const maxDuration = 90;
+
 export const metadata: Metadata = { title: "Running low · TapTracker" };
 
 // Items that may run low soon, and one-tap adding (M4a task 3; ADR 0008), with the card that
