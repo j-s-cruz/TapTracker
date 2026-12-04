@@ -6,10 +6,13 @@ import type { ReactNode } from "react";
 
 const STEPS: { title: string; body: ReactNode }[] = [
   {
-    title: "Write the sticker",
+    title: "Write the sticker (optional)",
     body: (
       <>
-        Copy the sticker’s URL above. In an NFC writer app such as{" "}
+        The automation recognises the sticker itself, so a blank sticker works
+        on phones set up below. Writing its URL only adds a fallback: phones
+        without the automation can open the sticker’s web page. To write it,
+        copy the sticker’s URL above. In an NFC writer app such as{" "}
         <b>NFC Tools</b>, tap <b>Write</b> → <b>Add a record</b> →{" "}
         <b>URL / URI</b>, paste the URL and tap <b>OK</b>. Tap <b>Write</b> and
         hold the top of your iPhone to the sticker. Don’t lock the sticker: then
@@ -34,7 +37,10 @@ const STEPS: { title: string; body: ReactNode }[] = [
       <>
         Choose <b>Run Immediately</b> and turn off <b>Notify When Run</b>{" "}
         (TapTracker’s own notification says what happened). Tap <b>Next</b>,
-        then <b>New Blank Automation</b>.
+        then the empty option at the top: <b>New Blank Automation</b>,{" "}
+        <b>Create New Shortcut</b> or <b>Add Action</b>, depending on your iOS.
+        Don’t pick Add to TapTracker from the list below it: that leaves no room
+        for the Text action.
       </>
     ),
   },
